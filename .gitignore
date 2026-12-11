@@ -1,0 +1,10 @@
+data/
+node_modules/
+dist/
+.env*
+!.env.example
+tests/spike-data/
+*.log
+.vercel/
+__pycache__/
+.claude/scheduled_tasks.lock
