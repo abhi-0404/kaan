@@ -51,7 +51,7 @@ export function LiveOverlay({ rec, fp, showScore }: Props) {
       first = false;
 
       // rolling score: per-frame z over the last second, as the real check does
-      if (canUseFp && now - lastScore > 250) {
+      if (canUseFp && now - lastScore > 250 && rec.ringFilled() >= sr) {
         lastScore = now;
         const rows = bandFrames(rec.latest(sr), sr);
         let s = 0;
@@ -102,8 +102,8 @@ export function LiveOverlay({ rec, fp, showScore }: Props) {
 function paint(c: HTMLCanvasElement | null, now: Float64Array, fp?: Fingerprint) {
   if (!c) return;
   const dpr = window.devicePixelRatio || 1;
-  const w = c.clientWidth * dpr;
-  const h = c.clientHeight * dpr;
+  const w = Math.round(c.clientWidth * dpr);
+  const h = Math.round(c.clientHeight * dpr);
   if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
   const g = c.getContext('2d');
   if (!g) return;

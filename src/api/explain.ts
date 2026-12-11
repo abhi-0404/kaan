@@ -6,6 +6,8 @@ declare const process: { env: Record<string, string | undefined> };
 const MAX_BODY = 8_000;
 
 export async function POST(request: Request): Promise<Response> {
+  const declared = Number(request.headers.get('content-length') ?? 0);
+  if (declared > MAX_BODY) return Response.json({ error: 'too large' }, { status: 413 });
   const text = await request.text();
   if (text.length > MAX_BODY) return Response.json({ error: 'too large' }, { status: 413 });
   let body: unknown = null;
@@ -17,6 +19,6 @@ export async function POST(request: Request): Promise<Response> {
   const { status, json } = await handleExplain(body, {
     apiKey: process.env.FEATHERLESS_API_KEY,
     model: process.env.FEATHERLESS_MODEL,
-  });
+  }, (request.headers.get('x-forwarded-for') ?? 'anon').split(',')[0].trim());
   return Response.json(json, { status });
 }

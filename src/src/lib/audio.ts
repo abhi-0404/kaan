@@ -33,38 +33,92 @@ export class Recorder {
   received = 0;
   settings: MicSettings = {};
 
+  private opening: Promise<MicSettings> | null = null;
+  lastSampleAt = 0;
+  trackProblem: string | null = null;
+
   get sampleRate(): number {
     return this.ctx?.sampleRate ?? 48000;
   }
 
-  async open(): Promise<MicSettings> {
-    if (this.ctx) return this.settings;
-    if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser cannot use the microphone here. Use HTTPS or localhost.');
-    this.stream = await navigator.mediaDevices.getUserMedia({
+  get isOpen(): boolean {
+    return !!this.ctx;
+  }
+
+  /** Opens the mic once; concurrent calls share the same attempt. preferredSr keeps one rate across sessions. */
+  open(preferredSr = 48000): Promise<MicSettings> {
+    if (this.ctx) return Promise.resolve(this.settings);
+    if (!this.opening) this.opening = this.doOpen(preferredSr).finally(() => { this.opening = null; });
+    return this.opening;
+  }
+
+  private async doOpen(preferredSr: number): Promise<MicSettings> {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser cannot use the microphone here. Open the app over HTTPS (or localhost).');
+    const stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 },
     });
-    const track = this.stream.getAudioTracks()[0];
-    const s = track.getSettings();
-    this.ctx = new AudioContext();
-    const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
-    await this.ctx.audioWorklet.addModule(url);
-    URL.revokeObjectURL(url);
-    const src = this.ctx.createMediaStreamSource(this.stream);
-    this.node = new AudioWorkletNode(this.ctx, 'kaan-tap');
-    this.node.port.onmessage = (e: MessageEvent<Float32Array>) => this.push(e.data);
-    src.connect(this.node);
-    // keep the graph pulling without making sound
-    const mute = this.ctx.createGain();
-    mute.gain.value = 0;
-    this.node.connect(mute).connect(this.ctx.destination);
-    this.settings = {
-      echoCancellation: s.echoCancellation,
-      noiseSuppression: s.noiseSuppression,
-      autoGainControl: s.autoGainControl,
-      sampleRate: this.ctx.sampleRate,
-      deviceLabel: track.label,
-    };
-    return this.settings;
+    let ctx: AudioContext | null = null;
+    try {
+      const track = stream.getAudioTracks()[0];
+      const s = track.getSettings();
+      try {
+        ctx = new AudioContext({ sampleRate: preferredSr });
+      } catch {
+        ctx = new AudioContext();
+      }
+      if (ctx.state !== 'running') await ctx.resume();
+      const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
+      try {
+        await ctx.audioWorklet.addModule(url);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+      const src = ctx.createMediaStreamSource(stream);
+      const node = new AudioWorkletNode(ctx, 'kaan-tap');
+      node.port.onmessage = (e: MessageEvent<Float32Array>) => this.push(e.data);
+      src.connect(node);
+      // keep the graph pulling without making sound
+      const mute = ctx.createGain();
+      mute.gain.value = 0;
+      node.connect(mute).connect(ctx.destination);
+      this.trackProblem = null;
+      track.onended = () => { this.trackProblem = 'The microphone was taken by another app or call.'; };
+      track.onmute = () => { this.trackProblem = 'The microphone stopped sending sound.'; };
+      track.onunmute = () => { this.trackProblem = null; };
+      this.received = 0;
+      this.ring.fill(0);
+      this.ringPos = 0;
+      this.lastSampleAt = performance.now();
+      this.stream = stream;
+      this.ctx = ctx;
+      this.node = node;
+      this.settings = {
+        echoCancellation: s.echoCancellation,
+        noiseSuppression: s.noiseSuppression,
+        autoGainControl: s.autoGainControl,
+        sampleRate: ctx.sampleRate,
+        deviceLabel: track.label,
+      };
+      return this.settings;
+    } catch (e) {
+      stream.getTracks().forEach((t) => t.stop());
+      await ctx?.close().catch(() => undefined);
+      throw e;
+    }
+  }
+
+  /** Resolves once the mic has delivered `seconds` of audio since opening (skips warm-up). */
+  async warmUp(seconds = 0.5, timeoutMs = 3000): Promise<void> {
+    const t0 = performance.now();
+    while (this.received < seconds * this.sampleRate) {
+      if (performance.now() - t0 > timeoutMs) throw new Error('The microphone is not sending sound. Close other apps using it and try again.');
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  }
+
+  /** True if no audio has arrived for `ms` (suspended context, call, muted track). */
+  stalled(ms = 2000): boolean {
+    return performance.now() - this.lastSampleAt > ms;
   }
 
   private push(d: Float32Array) {
@@ -73,6 +127,7 @@ export class Recorder {
       this.ringPos = (this.ringPos + 1) & (this.ring.length - 1);
     }
     this.received += d.length;
+    this.lastSampleAt = performance.now();
     if (this.recording) {
       this.chunks.push(d);
       this.length += d.length;
@@ -105,6 +160,7 @@ export class Recorder {
     let o = 0;
     for (const c of this.chunks) { out.set(c, o); o += c.length; }
     this.chunks = [];
+    this.length = 0;
     return out;
   }
 
@@ -115,6 +171,7 @@ export class Recorder {
     this.ctx = null;
     this.stream = null;
     this.node = null;
+    this.received = 0;
   }
 }
 
@@ -151,11 +208,18 @@ export async function decodeFile(file: Blob, targetSr: number): Promise<Float32A
   return out;
 }
 
-/** Sample rate stored in a WAV header, or null if it is not a WAV file. */
+/** Sample rate from a WAV file's fmt chunk, or null if it is not a readable WAV. */
 export async function wavSampleRate(file: Blob): Promise<number | null> {
-  const h = new DataView(await file.slice(0, 28).arrayBuffer());
-  if (h.byteLength < 28 || h.getUint32(0, false) !== 0x52494646) return null;
-  return h.getUint32(24, true);
+  const head = new DataView(await file.slice(0, Math.min(file.size, 1 << 16)).arrayBuffer());
+  const tag = (o: number) => String.fromCharCode(head.getUint8(o), head.getUint8(o + 1), head.getUint8(o + 2), head.getUint8(o + 3));
+  if (head.byteLength < 12 || tag(0) !== 'RIFF' || tag(8) !== 'WAVE') return null;
+  let o = 12;
+  while (o + 8 <= head.byteLength) {
+    const size = head.getUint32(o + 4, true);
+    if (tag(o) === 'fmt ') return o + 16 <= head.byteLength ? head.getUint32(o + 12, true) : null;
+    o += 8 + size + (size & 1);
+  }
+  return null;
 }
 
 export function download(blob: Blob, name: string) {

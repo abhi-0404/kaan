@@ -77,31 +77,30 @@ describe('helpers', () => {
   });
 });
 
-describe('parity with the Python reference (tests/proxy/kaan_score.py)', () => {
-  const healthy = synth('healthy');
-  const faulty = synth('faulty');
-  const base = buildBaseline(healthy, parity.sr);
+describe.each(parity.cases)('parity with the Python reference at $sr Hz', (c) => {
+  const healthy = synth('healthy', c.sr);
+  const faulty = synth('faulty', c.sr);
+  const base = buildBaseline(healthy, c.sr);
 
   it('band means and std match', () => {
     expect(base.mu).toHaveLength(N_BANDS);
     for (let b = 0; b < N_BANDS; b++) {
-      expect(base.mu[b]).toBeCloseTo(parity.mu[b], 4);
-      expect(base.sigma[b]).toBeCloseTo(parity.sigma[b], 4);
+      expect(base.mu[b]).toBeCloseTo(c.mu[b], 4);
+      expect(base.sigma[b]).toBeCloseTo(c.sigma[b], 4);
     }
   });
   it('modulation spectrum matches', () => {
-    expect(base.modDb).toHaveLength(parity.mod_len);
-    parity.mod_db_head.forEach((v, i) => expect(base.modDb[i]).toBeCloseTo(v, 3));
+    expect(base.modDb).toHaveLength(c.mod_len);
+    c.mod_db_head.forEach((v, i) => expect(base.modDb[i]).toBeCloseTo(v, 3));
   });
   it('scores match', () => {
     const f = scoreAgainst(base, faulty);
-    expect(f.S).toBeCloseTo(parity.fault.S, 3);
-    expect(f.spectral).toBeCloseTo(parity.fault.spectral, 4);
-    expect(f.modDb).toBeCloseTo(parity.fault.mod_db, 3);
-    const s = scoreAgainst(base, healthy);
-    expect(s.S).toBeCloseTo(parity.self.S, 4);
-    expect(halfSplitFloor(healthy, parity.sr)).toBeCloseTo(parity.floor, 3);
-  });
+    expect(f.S).toBeCloseTo(c.fault.S, 3);
+    expect(f.spectral).toBeCloseTo(c.fault.spectral, 4);
+    expect(f.modDb).toBeCloseTo(c.fault.mod_db, 3);
+    expect(scoreAgainst(base, healthy).S).toBeCloseTo(c.self.S, 4);
+    expect(halfSplitFloor(healthy, c.sr)).toBeCloseTo(c.floor, 3);
+  }, 30000);
 });
 
 describe('behaviour on synthetic machines', () => {

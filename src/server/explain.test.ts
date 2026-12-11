@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { _clearCacheForTests, explain, handleExplain } from './explain-core';
+import { _clearCacheForTests, explain, handleExplain, rateLimited } from './explain-core';
 import { classify, parseRequest, templateExplain, type ExplainRequest } from '../src/lib/diagnose';
 
 const base: ExplainRequest = {
@@ -76,6 +76,12 @@ describe('explain', () => {
     const f = okFetch('{}');
     await explain({ ...base, verdict: 'healthy' }, { apiKey: 'k', fetchImpl: f as unknown as typeof fetch });
     expect(f).not.toHaveBeenCalled();
+  });
+  it('rate limits one client after 20 calls a minute', () => {
+    for (let i = 0; i < 20; i++) expect(rateLimited('ip1', 1000 + i)).toBe(false);
+    expect(rateLimited('ip1', 2000)).toBe(true);
+    expect(rateLimited('ip2', 2000)).toBe(false);
+    expect(rateLimited('ip1', 1000 + 61_000 + 1000)).toBe(false);
   });
   it('handleExplain returns 400 on bad input', async () => {
     expect((await handleExplain({ nope: 1 }, {})).status).toBe(400);

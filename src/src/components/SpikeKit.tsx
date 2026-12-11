@@ -31,6 +31,7 @@ export function SpikeKit({ onBack }: { onBack: () => void }) {
     try {
       setError(null);
       setMic(await rec.current.open());
+      await rec.current.warmUp(0.5);
     } catch (e) {
       setError(`Microphone unavailable: ${e instanceof Error ? e.message : String(e)}`);
       return;

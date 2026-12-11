@@ -269,21 +269,21 @@ def synth(kind: str, sr: int = 16000, seconds: float = 12.0) -> np.ndarray:
 
 def run_parity(out_path: str) -> None:
     """Expected numbers for the TS parity test (src/src/dsp/parity.test.ts)."""
-    sr = 16000
-    healthy, faulty = synth("healthy", sr), synth("faulty", sr)
-    healthy2 = synth("healthy", sr, 12.0) * 2.5  # same machine, 2.5x louder room gain
-    base = Baseline(healthy, sr)
     strip = lambda d: {k: v for k, v in d.items() if k != "band_z"}
-    Path(out_path).write_text(json.dumps({
-        "sr": sr, "seconds": 12.0,
-        "mu": base.mu.tolist(), "sigma": base.sigma.tolist(),
-        "mod_db_head": base.mod_db[:10].tolist(), "mod_len": len(base.mod_db),
-        "self": strip(base.score(healthy)),
-        "louder": strip(base.score(healthy2)),
-        "fault": strip(base.score(faulty)),
-        "floor": half_split_floor(healthy, sr),
-    }, indent=1))
-    print("parity written", {k: round(v, 4) for k, v in strip(base.score(faulty)).items()})
+    cases = []
+    for sr in (16000, 44100, 48000):  # 16k like DCASE; 44.1k/48k like phones (F_MAX cap active)
+        healthy, faulty = synth("healthy", sr), synth("faulty", sr)
+        base = Baseline(healthy, sr)
+        cases.append({
+            "sr": sr, "seconds": 12.0,
+            "mu": base.mu.tolist(), "sigma": base.sigma.tolist(),
+            "mod_db_head": base.mod_db[:10].tolist(), "mod_len": len(base.mod_db),
+            "self": strip(base.score(healthy)),
+            "fault": strip(base.score(faulty)),
+            "floor": half_split_floor(healthy, sr),
+        })
+        print("parity", sr, {k: round(v, 4) for k, v in cases[-1]["fault"].items()})
+    Path(out_path).write_text(json.dumps({"cases": cases}, indent=1))
 
 
 if __name__ == "__main__":

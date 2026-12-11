@@ -70,7 +70,7 @@ export async function explain(r: ExplainRequest, env: ExplainEnv): Promise<Expla
       body: JSON.stringify({
         model: env.model || DEFAULT_MODEL,
         temperature: 0.2,
-        max_tokens: 400,
+        max_tokens: 1200, // Odia and Hindi take several tokens per character
         messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
       }),
       signal: ctrl.signal,
@@ -98,8 +98,22 @@ function remember(key: string, e: Explanation): Explanation {
   return e;
 }
 
+// Simple per-client limit (per server instance) so nobody can burn the LLM credits.
+const RATE_MAX = 20;
+const RATE_WINDOW_MS = 60_000;
+const hits = new Map<string, number[]>();
+
+export function rateLimited(client: string, now = Date.now()): boolean {
+  const recent = (hits.get(client) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  recent.push(now);
+  hits.set(client, recent);
+  if (hits.size > 5000) hits.delete(hits.keys().next().value as string);
+  return recent.length > RATE_MAX;
+}
+
 /** HTTP wrapper: JSON in, JSON out, never leaks the key or upstream errors. */
-export async function handleExplain(body: unknown, env: ExplainEnv): Promise<{ status: number; json: unknown }> {
+export async function handleExplain(body: unknown, env: ExplainEnv, client = 'local'): Promise<{ status: number; json: unknown }> {
+  if (rateLimited(client)) return { status: 429, json: { error: 'too many requests' } };
   const r = parseRequest(body);
   if (!r) return { status: 400, json: { error: 'bad request' } };
   return { status: 200, json: await explain(r, env) };
@@ -107,4 +121,5 @@ export async function handleExplain(body: unknown, env: ExplainEnv): Promise<{ s
 
 export function _clearCacheForTests(): void {
   cache.clear();
+  hits.clear();
 }

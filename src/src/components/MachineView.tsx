@@ -39,6 +39,8 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
   const timer = useRef<number | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [uploadKind, setUploadKind] = useState<Kind>('check');
+  const busyRef = useRef(false); // set synchronously so a double tap cannot start two takes
+  const wakeLock = useRef<{ release(): Promise<void> } | null>(null);
 
   const fp = machine.fingerprint;
   const centres = useMemo(() => (fp ? bandCentres(fp.sr) : []), [fp]);
@@ -47,9 +49,24 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
     const r = rec.current;
     return () => {
       if (timer.current) clearInterval(timer.current);
+      void wakeLock.current?.release().catch(() => undefined);
       void r.close();
     };
   }, []);
+
+  // keep the screen on while listening; release the mic and the lock when idle
+  useEffect(() => {
+    const active = phase === 'room' || phase === 'recording' || phase === 'live' || phase === 'ready-on';
+    const nav = navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } };
+    if (active && !wakeLock.current && nav.wakeLock) {
+      nav.wakeLock.request('screen').then((l) => { wakeLock.current = l; }).catch(() => undefined);
+    }
+    if (!active && wakeLock.current) { void wakeLock.current.release().catch(() => undefined); wakeLock.current = null; }
+    if (phase === 'idle') {
+      busyRef.current = false;
+      void rec.current.close();
+    }
+  }, [phase]);
 
   useEffect(() => { localStorage.setItem('kaan-lang', lang); }, [lang]);
 
@@ -69,28 +86,53 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
   async function openMic(): Promise<boolean> {
     try {
       setError(null);
-      const s = await rec.current.open();
+      const s = await rec.current.open(fp?.sr ?? 48000);
       setMic(s);
+      await rec.current.warmUp(0.5);
       return true;
     } catch (e) {
       setError(e instanceof Error && e.name === 'NotAllowedError'
         ? 'Microphone permission was refused. Allow it in the browser settings, or use "Upload a recording".'
         : `Microphone unavailable: ${e instanceof Error ? e.message : String(e)}`);
+      await rec.current.close();
+      busyRef.current = false;
       return false;
     }
   }
 
+  /** Claims the recorder for one action; false if another one is already running. */
+  function claim(): boolean {
+    if (busyRef.current) return false;
+    busyRef.current = true;
+    return true;
+  }
+
   function record(seconds: number, onDone: (x: Float32Array) => void) {
+    if (timer.current) return;
     const r = rec.current;
     r.start();
     setElapsed(0);
     timer.current = window.setInterval(() => {
       const t = r.length / r.sampleRate;
       setElapsed(t);
+      if (r.trackProblem || r.stalled(2000)) {
+        clearInterval(timer.current!);
+        timer.current = null;
+        r.stop();
+        setError(r.trackProblem ?? 'The microphone stopped sending sound. Close other apps using it and try again.');
+        setPhase('idle');
+        return;
+      }
       if (t >= seconds) {
         clearInterval(timer.current!);
         timer.current = null;
-        onDone(r.stop());
+        const x = r.stop();
+        if (rmsDb(x) < -90) {
+          setError('The recording is silent. Check that the microphone is not blocked, then try again.');
+          setPhase('idle');
+          return;
+        }
+        onDone(x.subarray(0, Math.floor(seconds * r.sampleRate)));
       }
     }, 100);
   }
@@ -103,6 +145,7 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
   }
 
   async function startEnrol(skipRoom = false) {
+    if (!claim()) return;
     if (!(await openMic())) return;
     setKind('enrol');
     setResult(null);
@@ -138,10 +181,12 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
   }
 
   async function startCheck() {
-    if (!fp) return;
+    if (!fp || !claim()) return;
     if (!(await openMic())) return;
     if (rec.current.sampleRate !== fp.sr) {
       setError(`This device records at ${rec.current.sampleRate} Hz but the fingerprint was made at ${fp.sr} Hz. Re-enrol on this device.`);
+      busyRef.current = false;
+      void rec.current.close();
       return;
     }
     setKind('check');
@@ -176,21 +221,26 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
   }
 
   async function startLive() {
+    if (!claim()) return;
     if (!(await openMic())) return;
     setPhase('live');
   }
 
   async function onUpload(file: File) {
+    if (!claim()) return;
     setError(null);
     try {
       const sr = uploadKind === 'check' && fp ? fp.sr : (await wavSampleRate(file)) ?? 48000;
-      const x = await decodeFile(file, sr);
+      const full = await decodeFile(file, sr);
+      // same length as a live take, so the score stays calibrated against the floor
+      const x = full.subarray(0, Math.floor((uploadKind === 'enrol' ? ENROL_SECONDS : CHECK_SECONDS) * sr));
       const need = uploadKind === 'enrol' ? 2 * minSecondsFor(sr) + 0.5 : minSecondsFor(sr) + 0.2;
-      if (x.length / sr < need) { setError(`That recording is too short. It needs at least ${need.toFixed(1)} s.`); return; }
+      if (x.length / sr < need) { setError(`That recording is too short. It needs at least ${need.toFixed(1)} s.`); busyRef.current = false; return; }
       if (uploadKind === 'enrol') { setKind('enrol'); await finishEnrol(x, sr); }
       else { setKind('check'); setExpl(null); await finishCheck(x, 'file'); }
     } catch (e) {
       setError(`Could not read that file: ${e instanceof Error ? e.message : String(e)}`);
+      busyRef.current = false;
     }
   }
 
