@@ -47,7 +47,7 @@ Fix (both languages): MOD_SEG 1024 -> 512, smoothing 3 bins, rises under 7 dB ig
 | Setting (seg / smooth / allow dB) | healthy max mod dB | 35% imbalance | 15% imbalance | 8% imbalance |
 |---|---|---|---|---|
 | 1024 / 3 / 6 (old) | 8.6 | 2.48x | 1.93x | 1.28x |
-| **512 / 3 / 7 (chosen)** | **4.5** | **check** | **check** | ~1.4x |
+| **512 / 3 / 7 (chosen)** | **4.5** | **2.96x check** | **check** | ~1.4x |
 | 512 / 5 / 6 | 3.1 | 2.02x | 1.37x | 1.00x |
 | 512 / 1 / 8 | 6.5 | 3.48x | 2.61x | 1.76x |
 

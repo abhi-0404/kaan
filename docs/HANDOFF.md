@@ -1,37 +1,44 @@
 # Handoff
 
-## Done (2026-12-11)
-- Phase 1: fetched Devfolio overview/prizes/schedule, wrote docs/hackathon-brief.md
-- Created research/, docs/, src/, tests/, demo/
-- Dropped the predictable concepts; 4 original concepts in docs/concepts.md
-- 3-judge panel (business, hackathon, technical) -> docs/scorecard.md; leader: A Kaan (7.3/10)
-- User picked A Kaan; build plan in docs/plan.md
-- User approved installing meyda and idb-keyval at the build start (Sat 12 Dec 00:00 IST)
-- Spike test protocol written: tests/spike-protocol.md. Spike is ON HOLD until Sat 12 Dec 00:00 IST
-  (no product code before the hacking window opens)
+Read first: **docs/morning-handoff.md** (status, how to run, what the user must do, open decisions).
+Details: tests/audit-log.md. Plan: docs/plan.md. One-page summary: docs/build-brief.md.
 
-## Approvals (given by the user on Fri 11 Dec 2026)
-- Overnight autonomous build auto-starts Sat 12 Dec 00:02 IST (scheduled in this Claude session)
-  - Fri 11 Dec 11:27: VS Code restarted and the in-memory schedule was lost. It was re-created at
-    11:40 in the takeover chat (now job e604ee7c). Keep THAT chat window open; the schedule
-    is session-only and dies if VS Code or that chat closes.
-- Readiness checked Fri 11 Dec 11:45: node 22.23.5, pnpm 12.6.0, uv 0.13.1, Python 3.12.10, git 2.55,
-  git identity via D:/.gitconfig-personal. D: has only 3.4 GB free, so the dataset stays zipped
-  (1.78 GB unzipped); the scoring script reads WAVs from the zip. One-page summary: docs/build-brief.md
-- Packages: vite@7.3.8, react@19.2.4, react-dom@19.2.4, typescript@5.9.3, @vitejs/plugin-react@4.7.0,
-  vitest@4.1.12 (all on disk), meyda, idb-keyval (new downloads); Python via uv: numpy==2.5.5 (+ stdlib wave)
-- Do NOT add the openai SDK (not on disk, not approved): call Featherless with plain fetch
-- Dataset downloaded and verified: data/dcase-fan/dev_data_fan.zip (1.35 GB, 5,553 entries)
-- Local commands: pnpm install/build/test, uv, local Vite dev server on port 5173 (stop when done)
-- Download of DCASE 2020 Task 2 fan dataset (1.35 GB) into data/dcase-fan (not committed)
-- Local git repo with checkpoint commits; NO remote, NO push
-- Not approved: deploys, public repo, pushes, browser automation, paid services, files outside workspace
+## Done
+- Fri 11 Dec (before the window): brief, concepts, 3-judge scorecard, concept A Kaan picked, build plan,
+  spike protocol, DCASE fan dataset downloaded (data/dcase-fan/dev_data_fan.zip, kept zipped).
+  User registered on Devfolio.
+- Sat 12 Dec 00:02-01:15 (overnight build, local git only, 3 commits):
+  - App in src/ (Vite 7.3.8, React 19.2.4, TS 5.9.3, idb-keyval 6.3.0): add machine, enrol with room
+    check, check, live overlay (wow), diff chart, trend, history, EN/HI/OD explanations (instant built-in
+    text, AI wording via Featherless when FEATHERLESS_API_KEY is set), share report, WAV upload, spike
+    test kit, PWA.
+  - /api/explain: Vercel function (src/api/explain.ts) + the same code as Vite dev/preview middleware.
+  - tests/proxy/kaan_score.py: Python reference (parity with TS), DCASE benchmark, spike scoring.
+    tests/proxy/make_demo_wavs.py: synthetic fan WAVs for trying the upload flow.
+  - 35/35 tests, typecheck and build pass; two Opus review rounds, all findings fixed.
+  - DCASE proxy is close to chance (AUC 0.48-0.65): not evidence either way for the real demo.
 
 ## Left
-- DONE: user registered on Devfolio (confirmed Fri 11 Dec). Any other team members must register too.
-- Confirm concept, get Featherless API key
-- Phase 2: research/findings.md, docs/plan.md
-- Build starts Sat 12 Dec 00:00 IST (no product code before that)
+1. Real-fan spike (go/no-go) with the user and a phone: tests/spike-protocol.md (Test kit in the app).
+2. Live-overlay dry run with the paper strip; tune/freeze scoring constants on the spike data.
+3. Featherless key (optional), native proofreading of the Hindi/Odia text.
+4. Needs approval: public GitHub repo + push, Vercel deploy.
+5. Sunday: demo video, Devfolio text, deck, final review, submit by 10:00, Fueler.
+
+## Approvals (given by the user on Fri 11 Dec 2026)
+- Packages: vite@7.3.8, react@19.2.4, react-dom@19.2.4, typescript@5.9.3, @vitejs/plugin-react@4.7.0,
+  vitest@4.1.12 (all on disk), meyda, idb-keyval (new downloads); Python via uv: numpy==2.5.5 (+ stdlib wave)
+  - Used beyond the list (on disk, dev only, flagged): @types/react@19.2.13, @types/react-dom@19.2.3.
+  - Allowed esbuild's install script (src/pnpm-workspace.yaml). meyda not used.
+- Do NOT add the openai SDK: Featherless is called with plain fetch.
+- Local commands: pnpm install/build/test, uv, local dev server on 5173 (stop when done).
+- Local git repo with checkpoint commits; NO remote, NO push.
+- Not approved: deploys, public repo, pushes, browser automation, paid services, files outside workspace.
 
 ## How to run
-Nothing to run yet.
+```powershell
+cd d:\personal\hackathons\hackodisha-6.0\src
+pnpm test
+pnpm dev        # http://localhost:5173 (phone: chrome://inspect port forwarding 5173)
+```
+Python: `uv run --offline --no-project --with numpy==2.5.5 python -I tests/proxy/kaan_score.py <dcase|spike|parity> <path>`
