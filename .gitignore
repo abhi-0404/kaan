@@ -8,3 +8,4 @@ tests/spike-data/
 .vercel/
 __pycache__/
 .claude/scheduled_tasks.lock
+demo/audio/

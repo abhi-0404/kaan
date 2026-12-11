@@ -35,7 +35,7 @@ export function classify(r: ExplainRequest): { cause: Cause; hz: number; db: num
   const rising = r.topBands.filter((b) => b.deltaDb > 0);
   const lead = rising[0] ?? r.topBands[0] ?? { hz: 0, z: 0, deltaDb: 0 };
   const conf: Explanation['confidence'] = r.ratio >= 3 ? 'high' : r.ratio >= 2 ? 'medium' : 'low';
-  if (r.modDb >= 6 && r.modPeakHz >= 3 && r.modPeakHz <= 40) {
+  if (r.modDb >= 10 && r.modPeakHz >= 3 && r.modPeakHz <= 40) { // 10 = MOD_NOTE_DB
     return { cause: 'imbalance', hz: +r.modPeakHz.toFixed(1), db: Math.round(r.modDb), confidence: conf };
   }
   const high = rising.filter((b) => b.hz >= 3000).length;

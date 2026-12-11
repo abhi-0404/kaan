@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Recorder, decodeFile, download, encodeWav, rmsDb, wavSampleRate, type MicSettings } from '../lib/audio';
 import { checkAsync, enrolAsync } from '../dsp/client';
-import { bandCentres, topBands, type CheckResult } from '../dsp/score';
+import { bandCentres, isCurrent, topBands, type CheckResult } from '../dsp/score';
 import { minSecondsFor } from '../dsp/features';
-import { CHECK_SECONDS, ENROL_SECONDS } from '../dsp/constants';
+import { CHECK_SECONDS, ENROL_SECONDS, MOD_NOTE_DB } from '../dsp/constants';
 import { LiveOverlay } from './LiveOverlay';
 import { DiffChart, Trend } from './Charts';
 import { saveMachine, uid, type CheckRecord, type Machine } from '../lib/store';
 import { getExplanation } from '../lib/explainClient';
-import { LANGS, LANG_NAMES, type ExplainRequest, type Explanation, type Lang } from '../lib/diagnose';
+import { LANGS, LANG_NAMES, templateExplain, type ExplainRequest, type Explanation, type Lang } from '../lib/diagnose';
 
 type Phase = 'idle' | 'room' | 'ready-on' | 'recording' | 'analysing' | 'gate-warn' | 'live';
 type Kind = 'enrol' | 'check';
@@ -42,7 +42,8 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
   const busyRef = useRef(false); // set synchronously so a double tap cannot start two takes
   const wakeLock = useRef<{ release(): Promise<void> } | null>(null);
 
-  const fp = machine.fingerprint;
+  const fp = machine.fingerprint && isCurrent(machine.fingerprint) ? machine.fingerprint : undefined;
+  const outdated = !!machine.fingerprint && !fp;
   const centres = useMemo(() => (fp ? bandCentres(fp.sr) : []), [fp]);
 
   useEffect(() => {
@@ -57,15 +58,25 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
   // keep the screen on while listening; release the mic and the lock when idle
   useEffect(() => {
     const active = phase === 'room' || phase === 'recording' || phase === 'live' || phase === 'ready-on';
-    const nav = navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } };
-    if (active && !wakeLock.current && nav.wakeLock) {
-      nav.wakeLock.request('screen').then((l) => { wakeLock.current = l; }).catch(() => undefined);
-    }
+    type Sentinel = { release(): Promise<void>; addEventListener(t: 'release', f: () => void): void };
+    const nav = navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<Sentinel> } };
+    let cancelled = false;
+    const acquire = () => {
+      if (!active || wakeLock.current || !nav.wakeLock || document.visibilityState !== 'visible') return;
+      nav.wakeLock.request('screen').then((l) => {
+        if (cancelled) { void l.release().catch(() => undefined); return; }
+        wakeLock.current = l;
+        l.addEventListener('release', () => { if (wakeLock.current === l) wakeLock.current = null; });
+      }).catch(() => undefined);
+    };
+    acquire();
+    document.addEventListener('visibilitychange', acquire);
     if (!active && wakeLock.current) { void wakeLock.current.release().catch(() => undefined); wakeLock.current = null; }
     if (phase === 'idle') {
       busyRef.current = false;
       void rec.current.close();
     }
+    return () => { cancelled = true; document.removeEventListener('visibilitychange', acquire); };
   }, [phase]);
 
   useEffect(() => { localStorage.setItem('kaan-lang', lang); }, [lang]);
@@ -78,6 +89,8 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
       lang, machineType: machine.type || 'machine', verdict: result.rec.verdict, ratio: result.rec.ratio,
       spectral: result.rec.spectral, modDb: result.rec.modDb, modPeakHz: result.rec.modPeakHz, topBands: result.rec.topBands,
     };
+    // instant built-in text, replaced by the AI wording when it arrives
+    setExpl(templateExplain(req));
     setExplLoading(true);
     getExplanation(req).then((e) => { if (live) { setExpl(e); setExplLoading(false); } });
     return () => { live = false; };
@@ -170,7 +183,7 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
     setPhase('analysing');
     try {
       const f = await enrolAsync(x, sr);
-      const m: Machine = { ...machine, fingerprint: f, checks: [] };
+      const m: Machine = { ...machine, fingerprint: f, checks: outdated ? machine.checks : [] };
       await saveMachine(m);
       onChange(m);
       setPhase('idle');
@@ -251,7 +264,7 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
       `Kaan report: ${machine.name} (${machine.type})`,
       `${new Date(r.at).toLocaleString()}`,
       `Verdict: ${VERDICT_TEXT[r.verdict].en} (${r.ratio.toFixed(1)}x its normal variation)`,
-      r.modDb >= 6 ? `Rhythmic wobble at ${r.modPeakHz.toFixed(1)} Hz, +${Math.round(r.modDb)} dB` : '',
+      r.modDb >= MOD_NOTE_DB ? `Rhythmic wobble at ${r.modPeakHz.toFixed(1)} Hz, +${Math.round(r.modDb)} dB` : '',
       expl ? `${expl.title}: ${expl.detail}\nNext step: ${expl.nextStep}` : '',
       expl?.disclaimer ?? '',
     ].filter(Boolean).join('\n');
@@ -280,6 +293,7 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
         <div className="actions">
           {!fp ? (
             <>
+              {outdated && <p className="notice">Kaan's scoring was updated, so this machine needs a new healthy recording. Its old history is kept.</p>}
               <p>Record the machine once while it is running <b>normally</b>. This becomes its own sound fingerprint.</p>
               <button className="primary big" onClick={() => startEnrol(false)}>Enrol healthy sound ({ENROL_SECONDS} s)</button>
               <button className="link" onClick={() => startEnrol(true)}>Skip the room check</button>
@@ -343,7 +357,7 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
             <span className={`pill big ${result.rec.verdict}`}>{VERDICT_TEXT[result.rec.verdict][lang]}</span>
             <span className="ratio"><b>{result.rec.ratio.toFixed(1)}x</b> its normal variation</span>
           </div>
-          {result.rec.modDb >= 6 && (
+          {result.rec.modDb >= MOD_NOTE_DB && (
             <p className="mod-note">Rhythmic wobble at <b>{result.rec.modPeakHz.toFixed(1)} Hz</b>, <b>+{Math.round(result.rec.modDb)} dB</b> vs healthy</p>
           )}
           <DiffChart delta={result.res.bandDelta} centres={centres} />
@@ -353,7 +367,7 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
                 <button key={l} className={l === lang ? 'on' : ''} onClick={() => setLang(l)}>{LANG_NAMES[l]}</button>
               ))}
             </div>
-            {explLoading && !expl && <p className="muted">Writing the explanation...</p>}
+            {explLoading && expl?.source !== 'llm' && <p className="muted small">Asking the AI for a clearer explanation...</p>}
             {expl && (
               <div lang={expl.lang}>
                 <h3>{expl.title}</h3>

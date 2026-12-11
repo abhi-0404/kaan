@@ -1,7 +1,8 @@
-import { CHECK_X, MOD_WEIGHT, N_BANDS, SIGMA_FLOOR_DB, WATCH_X } from './constants';
+import { CHECK_X, FP_VERSION, MOD_ALLOW_DB, MOD_WEIGHT, N_BANDS, SIGMA_FLOOR_DB, WATCH_X } from './constants';
 import { bandFrames, melFilterbank, modSpectrum } from './features';
 
 export interface Fingerprint {
+  version?: number;
   sr: number;
   mu: number[];        // per-band mean (dB, loudness-normalised)
   sigma: number[];     // per-band std, floored at SIGMA_FLOOR_DB
@@ -61,7 +62,7 @@ export function scoreAgainst(base: Omit<Fingerprint, 'floor' | 'seconds'>, x: Fl
     const d = mod.db[i] - base.modDb[i];
     if (d > modDb) { modDb = d; modPeakHz = mod.freqs[i]; }
   }
-  return { S: spectral + MOD_WEIGHT * Math.max(0, modDb), spectral, modDb, modPeakHz, bandZ, bandDelta };
+  return { S: spectral + MOD_WEIGHT * Math.max(0, modDb - MOD_ALLOW_DB), spectral, modDb, modPeakHz, bandZ, bandDelta };
 }
 
 export function halfSplitFloor(x: Float32Array | Float64Array, sr: number): number {
@@ -70,7 +71,12 @@ export function halfSplitFloor(x: Float32Array | Float64Array, sr: number): numb
 }
 
 export function enrol(x: Float32Array | Float64Array, sr: number): Fingerprint {
-  return { ...buildBaseline(x, sr), floor: halfSplitFloor(x, sr), seconds: x.length / sr };
+  return { ...buildBaseline(x, sr), floor: halfSplitFloor(x, sr), seconds: x.length / sr, version: FP_VERSION };
+}
+
+/** False for fingerprints made by an older scoring version (different modulation bins). */
+export function isCurrent(fp: Fingerprint): boolean {
+  return fp.version === FP_VERSION;
 }
 
 export function verdictFor(ratio: number): Verdict {
@@ -80,6 +86,7 @@ export function verdictFor(ratio: number): Verdict {
 }
 
 export function check(fp: Fingerprint, x: Float32Array | Float64Array): CheckResult {
+  if (!isCurrent(fp)) throw new Error('This fingerprint was made by an older version. Re-enrol the machine.');
   const r = scoreAgainst(fp, x);
   const ratio = r.S / Math.max(fp.floor, 1e-6);
   return { ...r, ratio, verdict: verdictFor(ratio) };

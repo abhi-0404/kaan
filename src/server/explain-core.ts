@@ -6,6 +6,7 @@ import {
 } from '../src/lib/diagnose';
 
 export interface ExplainEnv {
+  client?: string;
   apiKey?: string;
   model?: string;
   baseUrl?: string;
@@ -59,9 +60,11 @@ export async function explain(r: ExplainRequest, env: ExplainEnv): Promise<Expla
   const fallback = templateExplain(r);
   // Healthy needs no model call; without a key the template is the answer.
   if (r.verdict === 'healthy' || !env.apiKey) return remember(key, fallback);
+  // only real model calls count against the limit (cache hits, healthy and template answers are free)
+  if (rateLimited(env.client ?? 'local')) return fallback;
   const f = env.fetchImpl ?? fetch;
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), env.timeoutMs ?? 9000);
+  const timer = setTimeout(() => ctrl.abort(), env.timeoutMs ?? 20000);
   try {
     const { system, user } = buildPrompt(r);
     const res = await f(`${env.baseUrl ?? DEFAULT_BASE}/chat/completions`, {
@@ -70,7 +73,7 @@ export async function explain(r: ExplainRequest, env: ExplainEnv): Promise<Expla
       body: JSON.stringify({
         model: env.model || DEFAULT_MODEL,
         temperature: 0.2,
-        max_tokens: 1200, // Odia and Hindi take several tokens per character
+        max_tokens: 900, // Odia and Hindi take several tokens per character; fields are short
         messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
       }),
       signal: ctrl.signal,
@@ -99,7 +102,7 @@ function remember(key: string, e: Explanation): Explanation {
 }
 
 // Simple per-client limit (per server instance) so nobody can burn the LLM credits.
-const RATE_MAX = 20;
+const RATE_MAX = 60;
 const RATE_WINDOW_MS = 60_000;
 const hits = new Map<string, number[]>();
 
@@ -113,10 +116,9 @@ export function rateLimited(client: string, now = Date.now()): boolean {
 
 /** HTTP wrapper: JSON in, JSON out, never leaks the key or upstream errors. */
 export async function handleExplain(body: unknown, env: ExplainEnv, client = 'local'): Promise<{ status: number; json: unknown }> {
-  if (rateLimited(client)) return { status: 429, json: { error: 'too many requests' } };
   const r = parseRequest(body);
   if (!r) return { status: 400, json: { error: 'bad request' } };
-  return { status: 200, json: await explain(r, env) };
+  return { status: 200, json: await explain(r, { ...env, client }) };
 }
 
 export function _clearCacheForTests(): void {

@@ -77,8 +77,8 @@ describe('explain', () => {
     await explain({ ...base, verdict: 'healthy' }, { apiKey: 'k', fetchImpl: f as unknown as typeof fetch });
     expect(f).not.toHaveBeenCalled();
   });
-  it('rate limits one client after 20 calls a minute', () => {
-    for (let i = 0; i < 20; i++) expect(rateLimited('ip1', 1000 + i)).toBe(false);
+  it('rate limits one client after 60 model calls a minute', () => {
+    for (let i = 0; i < 60; i++) expect(rateLimited('ip1', 1000 + i)).toBe(false);
     expect(rateLimited('ip1', 2000)).toBe(true);
     expect(rateLimited('ip2', 2000)).toBe(false);
     expect(rateLimited('ip1', 1000 + 61_000 + 1000)).toBe(false);

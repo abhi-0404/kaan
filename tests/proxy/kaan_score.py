@@ -32,7 +32,9 @@ SIGMA_FLOOR_DB = 0.5
 ENV_LO, ENV_HI = 1000.0, 4000.0
 ENV_RATE = 200.0
 MOD_LO, MOD_HI = 2.0, 60.0
-MOD_SEG = 1024
+MOD_SEG = 512
+MOD_SMOOTH = 3
+MOD_ALLOW_DB = 7.0  # rises below this are treated as noise
 MOD_WEIGHT = 0.1
 EPS = 1e-12
 
@@ -103,7 +105,7 @@ def mod_spectrum(x: np.ndarray, sr: int) -> tuple[np.ndarray, np.ndarray]:
     mf = np.fft.rfftfreq(seg, 1.0 / rate)
     keep = (mf >= MOD_LO) & (mf <= MOD_HI)
     db = 10.0 * np.log10(psd[keep] + EPS)
-    db = np.convolve(db, np.ones(3) / 3.0, mode="same")  # light smoothing so one noisy bin is not a "peak"
+    db = np.convolve(db, np.ones(MOD_SMOOTH) / MOD_SMOOTH, mode="same")  # smoothing so one noisy bin is not a "peak"
     return mf[keep], db
 
 
@@ -123,7 +125,7 @@ class Baseline:
         k = min(len(mdb), len(self.mod_db))
         mod_up = float(np.max(mdb[:k] - self.mod_db[:k]))
         return {
-            "S": spectral + MOD_WEIGHT * max(0.0, mod_up),
+            "S": spectral + MOD_WEIGHT * max(0.0, mod_up - MOD_ALLOW_DB),
             "spectral": spectral,
             "mod_db": mod_up,
             "band_z": z.mean(axis=0),

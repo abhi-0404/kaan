@@ -1,5 +1,5 @@
 import {
-  EPS, ENV_HI, ENV_LO, ENV_RATE, F_MAX, F_MIN, FRAME, HOP, MOD_HI, MOD_LO, MOD_SEG, N_BANDS,
+  EPS, ENV_HI, ENV_LO, ENV_RATE, F_MAX, F_MIN, FRAME, HOP, MOD_HI, MOD_LO, MOD_SEG, MOD_SMOOTH, N_BANDS,
 } from './constants';
 import { fft, hann, nextPow2 } from './fft';
 
@@ -157,10 +157,13 @@ export function modSpectrum(x: Float32Array | Float64Array, sr: number): ModSpec
     const f = (k * rate) / seg;
     if (f >= MOD_LO && f <= MOD_HI) { freqs.push(f); raw.push(10 * Math.log10(psd[k] / count + EPS)); }
   }
-  // np.convolve(db, ones(3)/3, mode="same"): zero beyond the edges
+  // np.convolve(db, ones(K)/K, mode="same") with odd K: zero beyond the edges
   const db = new Float64Array(raw.length);
+  const half = (MOD_SMOOTH - 1) / 2;
   for (let i = 0; i < raw.length; i++) {
-    db[i] = ((i > 0 ? raw[i - 1] : 0) + raw[i] + (i < raw.length - 1 ? raw[i + 1] : 0)) / 3;
+    let s = 0;
+    for (let j = i - half; j <= i + half; j++) if (j >= 0 && j < raw.length) s += raw[j];
+    db[i] = s / MOD_SMOOTH;
   }
   return { freqs: Float64Array.from(freqs), db };
 }

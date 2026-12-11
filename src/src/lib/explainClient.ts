@@ -7,7 +7,7 @@ export async function getExplanation(req: ExplainRequest): Promise<Explanation> 
   const cached = await getCachedExplanation(key).catch(() => undefined);
   if (cached) return cached;
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 12000);
+  const timer = setTimeout(() => ctrl.abort(), 25000);
   try {
     const res = await fetch('/api/explain', {
       method: 'POST',

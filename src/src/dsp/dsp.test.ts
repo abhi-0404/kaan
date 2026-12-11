@@ -69,11 +69,11 @@ describe('helpers', () => {
     expect(roundHalfEven(80.4)).toBe(80);
   });
   it('reports the minimum clip length', () => {
-    expect(minSecondsFor(16000)).toBeCloseTo(5.12, 6);
-    expect(minSecondsFor(48000)).toBeCloseTo(5.12, 6);
+    expect(minSecondsFor(16000)).toBeCloseTo(2.56, 6);
+    expect(minSecondsFor(48000)).toBeCloseTo(2.56, 6);
   });
   it('refuses clips too short for the modulation spectrum', () => {
-    expect(() => modSpectrum(new Float64Array(16000 * 3), 16000)).toThrow(/too short/);
+    expect(() => modSpectrum(new Float64Array(16000 * 2), 16000)).toThrow(/too short/);
   });
 });
 

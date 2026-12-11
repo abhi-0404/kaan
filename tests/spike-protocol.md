@@ -35,7 +35,9 @@ from normal healthy-to-healthy variation by a clear margin, using a real phone i
 | F4 | Fan on speed 2, no fault | Changed operating condition (should score high but be labelled differently later) |
 | F5 | F1 repeated with the phone moved 5 cm | Fault still detected under placement change |
 
-Save as WAV (48 kHz, mono, 32-bit float or 16-bit) to `tests/spike-data/<ID>.wav`. Keep the raw files.
+Record with the app's **Test kit** (home screen footer): each button saves `<ID>.wav` (48 kHz, 16-bit mono).
+Put them in `tests/spike-data/` and run:
+`uv run --offline --no-project --with numpy==2.5.5 python -I tests/proxy/kaan_score.py spike tests/spike-data` Keep the raw files.
 Do not commit them to git if they exceed a few MB in total.
 
 ## 4. Scoring (identical in the Python script and later in the app)
@@ -45,10 +47,12 @@ For every take, frames of 2048 samples with a hop of 1024:
    remains.
 3. Baseline from H0: per-band mean `mu_b` and standard deviation `sigma_b` (floor `sigma_b` at 0.5 dB).
 4. **Spectral score** of a take: the mean over frames and bands of `|x - mu_b| / sigma_b`.
-5. **Modulation score:** envelope of the 1-4 kHz band, its spectrum from 2-60 Hz; score = the largest dB
-   increase of any envelope-spectrum peak vs H0. This is the imbalance signal.
-6. Combined score S = spectral score + 0.1 x max(0, modulation dB increase). (The weight is tuned once on
-   this data and then frozen; record the final weight in the log.)
+5. **Modulation score:** envelope of the 1-4 kHz band (RMS of 10 ms Hann frames, 200 per second),
+   its spectrum from 2-60 Hz (Welch, 512-point segments, 50% overlap, 3-bin smoothing); score = the
+   largest dB increase of any bin vs H0. This is the imbalance signal.
+6. Combined score S = spectral score + 0.1 x max(0, modulation dB increase - 7). Rises under 7 dB are
+   noise (set on synthetic fans, tests/audit-log.md). Check the 0.1 weight and the 7 dB allowance once on
+   this data and then freeze them; record the final values in the log.
 7. Self-consistency floor: split H0 into first and second halves, and score the second half against a
    baseline built from the first. This should be close to the H1 score; if it is far lower, the in-app
    threshold method needs a different floor.

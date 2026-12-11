@@ -34,6 +34,7 @@ export class Recorder {
   settings: MicSettings = {};
 
   private opening: Promise<MicSettings> | null = null;
+  private generation = 0; // bumped by close(); an open that finishes after a close cleans itself up
   lastSampleAt = 0;
   trackProblem: string | null = null;
 
@@ -53,6 +54,7 @@ export class Recorder {
   }
 
   private async doOpen(preferredSr: number): Promise<MicSettings> {
+    const gen = this.generation;
     if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser cannot use the microphone here. Open the app over HTTPS (or localhost).');
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 },
@@ -66,7 +68,10 @@ export class Recorder {
       } catch {
         ctx = new AudioContext();
       }
-      if (ctx.state !== 'running') await ctx.resume();
+      if (ctx.state !== 'running') {
+        const resumed = await Promise.race([ctx.resume().then(() => true), new Promise<boolean>((r) => setTimeout(() => r(false), 2000))]);
+        if (!resumed || (ctx.state as AudioContextState) !== 'running') throw new Error('The browser did not start the microphone. Tap the button again.');
+      }
       const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
       try {
         await ctx.audioWorklet.addModule(url);
@@ -85,6 +90,7 @@ export class Recorder {
       track.onended = () => { this.trackProblem = 'The microphone was taken by another app or call.'; };
       track.onmute = () => { this.trackProblem = 'The microphone stopped sending sound.'; };
       track.onunmute = () => { this.trackProblem = null; };
+      if (gen !== this.generation) throw new Error('cancelled');
       this.received = 0;
       this.ring.fill(0);
       this.ringPos = 0;
@@ -165,13 +171,15 @@ export class Recorder {
   }
 
   async close() {
+    this.generation++;
     this.recording = false;
-    this.stream?.getTracks().forEach((t) => t.stop());
-    await this.ctx?.close().catch(() => undefined);
+    const { ctx, stream } = this;
     this.ctx = null;
     this.stream = null;
     this.node = null;
     this.received = 0;
+    stream?.getTracks().forEach((t) => t.stop());
+    await ctx?.close().catch(() => undefined);
   }
 }
 

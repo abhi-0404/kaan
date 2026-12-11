@@ -3,7 +3,7 @@ import type { Recorder } from '../lib/audio';
 import type { Fingerprint } from '../dsp/score';
 import { bandFrames, bandsFromPower, melFilterbank, minSecondsFor, modSpectrum, normaliseLoudness } from '../dsp/features';
 import { fft, hann } from '../dsp/fft';
-import { CHECK_X, FRAME, MOD_WEIGHT, N_BANDS, WATCH_X } from '../dsp/constants';
+import { CHECK_X, FRAME, MOD_ALLOW_DB, MOD_NOTE_DB, MOD_WEIGHT, N_BANDS, WATCH_X } from '../dsp/constants';
 
 interface Props {
   rec: Recorder;
@@ -69,7 +69,7 @@ export function LiveOverlay({ rec, fp, showScore }: Props) {
         }
       }
       if (canUseFp && lastScore === now) {
-        const S = spectral + MOD_WEIGHT * Math.max(0, modDb);
+        const S = spectral + MOD_WEIGHT * Math.max(0, modDb - MOD_ALLOW_DB);
         setStats({ spectral, modDb, modHz, ratio: S / Math.max(fp!.floor, 1e-6) });
       }
       paint(canvas.current, ema, canUseFp ? fp : undefined);
@@ -92,7 +92,7 @@ export function LiveOverlay({ rec, fp, showScore }: Props) {
       {showScore && stats && (
         <div className={`live-score ${tone}`}>
           <b>{r!.toFixed(1)}x</b> its normal variation
-          {stats.modDb >= 6 && <span className="mod-note">wobble at {stats.modHz.toFixed(1)} Hz, +{Math.round(stats.modDb)} dB</span>}
+          {stats.modDb >= MOD_NOTE_DB && <span className="mod-note">wobble at {stats.modHz.toFixed(1)} Hz, +{Math.round(stats.modDb)} dB</span>}
         </div>
       )}
     </div>

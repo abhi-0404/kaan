@@ -5,6 +5,9 @@ declare const process: { env: Record<string, string | undefined> };
 
 const MAX_BODY = 8_000;
 
+// Vercel: allow time for the LLM (server-side timeout is 20 s)
+export const config = { maxDuration: 30 };
+
 export async function POST(request: Request): Promise<Response> {
   const declared = Number(request.headers.get('content-length') ?? 0);
   if (declared > MAX_BODY) return Response.json({ error: 'too large' }, { status: 413 });
