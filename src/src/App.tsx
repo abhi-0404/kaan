@@ -28,6 +28,16 @@ export function App() {
     setView({ name: 'machine', id: m.id });
   }
 
+  /** A synthetic fan to try the whole flow without a real machine. It enrols itself when opened. */
+  async function addSample() {
+    const existing = machines?.find((x) => x.sample);
+    if (existing) { setView({ name: 'machine', id: existing.id }); return; }
+    const m: Machine = { id: uid(), name: 'Sample fan (synthetic)', type: 'Fan', createdAt: Date.now(), checks: [], sample: true };
+    await saveMachine(m);
+    setMachines((ms) => [m, ...(ms ?? [])]);
+    setView({ name: 'machine', id: m.id });
+  }
+
   async function remove(m: Machine) {
     if (!confirm(`Delete ${m.name} and its history?`)) return;
     await deleteMachine(m.id);
@@ -64,6 +74,11 @@ export function App() {
               </select>
               <button className="primary" disabled={!name.trim()}>Add machine</button>
             </form>
+
+            <p className="sample-try">
+              <button className="secondary" onClick={addSample}>Try with a sample fan (synthetic)</button>
+              <span className="muted small"> No fan at hand? Uses computer-generated fan sound, not a real machine.</span>
+            </p>
 
             {machines === null && <p className="muted">Loading...</p>}
             {machines?.length === 0 && <p className="muted empty">No machines yet. Add one above, then enrol its healthy sound.</p>}

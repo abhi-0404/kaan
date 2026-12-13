@@ -15,6 +15,8 @@ interface Props {
 export interface LiveStats { spectral: number; modDb: number; modHz: number; ratio: number | null }
 
 const W = hann(FRAME);
+/** Audio window for the live wobble term. */
+const MOD_LIVE_SECONDS = 8;
 
 /** Real-time view: the machine's healthy fingerprint against what the mic hears now. */
 export function LiveOverlay({ rec, fp, showScore }: Props) {
@@ -38,6 +40,7 @@ export function LiveOverlay({ rec, fp, showScore }: Props) {
     let lastScore = 0;
     let lastMod = 0;
     const canUseFp = !!fp && fp.sr === sr;
+    const minModN = Math.ceil(minSecondsFor(sr) * sr * 1.15);
 
     const draw = (now: number) => {
       if (!alive) return;
@@ -58,10 +61,13 @@ export function LiveOverlay({ rec, fp, showScore }: Props) {
         for (const r of rows) for (let b = 0; b < N_BANDS; b++) s += Math.abs(r[b] - fp!.mu[b]) / fp!.sigma[b];
         spectral = s / (rows.length * N_BANDS);
       }
-      // rolling modulation over the last ~6 s, every 2 s
-      if (canUseFp && now - lastMod > 2000 && rec.ringFilled() >= Math.ceil(minSecondsFor(sr) * sr * 1.15)) {
+      // rolling modulation over the last ~8 s, every 2 s (no wobble figure until that much is heard).
+      // A single 2.9 s Welch segment is noisy; the wider window averages several segments, so a
+      // healthy fan does not show spurious wobble. The ring buffer holds about 11 s at 48 kHz.
+      const modN = Math.min(Math.ceil(MOD_LIVE_SECONDS * sr), rec.ring.length);
+      if (canUseFp && now - lastMod > 2000 && rec.ringFilled() >= Math.max(modN, minModN)) {
         lastMod = now;
-        const m = modSpectrum(rec.latest(Math.ceil(minSecondsFor(sr) * sr * 1.15)), sr);
+        const m = modSpectrum(rec.latest(modN), sr);
         modDb = -Infinity;
         for (let i = 0; i < Math.min(m.db.length, fp!.modDb.length); i++) {
           const d = m.db[i] - fp!.modDb[i];

@@ -50,6 +50,7 @@ h3 { margin: 12px 0 4px; }
 .card.enrolled { border-left-color: var(--accent); }
 .card-main { flex: 1; display: grid; text-align: left; background: none; border: 0; cursor: pointer; padding: 10px 14px; }
 .card-status { font-size: 0.9rem; }
+.sample-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
 .empty { padding: 20px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
 .foot { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; }
 

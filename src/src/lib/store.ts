@@ -14,7 +14,7 @@ export interface CheckRecord {
   modPeakHz: number;
   topBands: { hz: number; z: number; deltaDb: number }[];
   bandDelta: number[];
-  source: 'mic' | 'file';
+  source: 'mic' | 'file' | 'demo';
 }
 
 export interface Machine {
@@ -23,6 +23,8 @@ export interface Machine {
   type: string;
   createdAt: number;
   fingerprint?: Fingerprint;
+  /** true for the built-in synthetic sample fan (no real machine behind it) */
+  sample?: boolean;
   checks: CheckRecord[];
 }
 

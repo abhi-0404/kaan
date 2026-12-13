@@ -8,6 +8,7 @@ import { LiveOverlay } from './LiveOverlay';
 import { DiffChart, Trend } from './Charts';
 import { saveMachine, uid, type CheckRecord, type Machine } from '../lib/store';
 import { getExplanation } from '../lib/explainClient';
+import { DEMO_SR, demoClip, type DemoClip } from '../lib/demoAudio';
 import { LANGS, LANG_NAMES, templateExplain, type ExplainRequest, type Explanation, type Lang } from '../lib/diagnose';
 
 type Phase = 'idle' | 'room' | 'ready-on' | 'recording' | 'analysing' | 'gate-warn' | 'live';
@@ -29,6 +30,7 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
   const [elapsed, setElapsed] = useState(0);
   const [mic, setMic] = useState<MicSettings | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useState<string | null>(null); // neutral messages, not errors
   const [roomDb, setRoomDb] = useState<number | null>(null);
   const [gate, setGate] = useState<{ x: Float32Array; above: number } | null>(null);
   const [result, setResult] = useState<{ res: CheckResult; rec: CheckRecord } | null>(null);
@@ -41,6 +43,7 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
   const [uploadKind, setUploadKind] = useState<Kind>('check');
   const busyRef = useRef(false); // set synchronously so a double tap cannot start two takes
   const wakeLock = useRef<{ release(): Promise<void> } | null>(null);
+  const autoEnrolled = useRef(false);
 
   const fp = machine.fingerprint && isCurrent(machine.fingerprint) ? machine.fingerprint : undefined;
   const outdated = !!machine.fingerprint && !fp;
@@ -91,9 +94,14 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
     };
     // instant built-in text, replaced by the AI wording when it arrives
     setExpl(templateExplain(req));
-    setExplLoading(true);
-    getExplanation(req).then((e) => { if (live) { setExpl(e); setExplLoading(false); } });
-    return () => { live = false; };
+    setExplLoading(false);
+    // Healthy results are always explained by the built-in text (the server makes no model call either)
+    if (req.verdict === 'healthy') return () => { live = false; };
+    // The server answers at once with the built-in text when it has no AI key, so only a request that
+    // is still pending after a moment is a real AI call worth announcing.
+    const slow = setTimeout(() => { if (live) setExplLoading(true); }, 700);
+    getExplanation(req).then((e) => { clearTimeout(slow); if (live) { setExpl(e); setExplLoading(false); } });
+    return () => { live = false; clearTimeout(slow); };
   }, [result, lang, machine.type]);
 
   async function openMic(): Promise<boolean> {
@@ -236,8 +244,52 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
   async function startLive() {
     if (!claim()) return;
     if (!(await openMic())) return;
+    if (!fp || rec.current.sampleRate !== fp.sr) {
+      setError(fp
+        ? `This device records at ${rec.current.sampleRate} Hz but the fingerprint was made at ${fp.sr} Hz, so the live comparison cannot be drawn. Re-enrol on this device.`
+        : 'This machine has no usable fingerprint yet. Enrol its healthy sound first.');
+      busyRef.current = false;
+      void rec.current.close();
+      return;
+    }
     setPhase('live');
   }
+
+  /** Sample fan: the same enrol path as a WAV upload, fed with the synthetic healthy clip. */
+  async function enrolDemo() {
+    if (!claim()) return;
+    setError(null);
+    setKind('enrol');
+    setResult(null);
+    setPhase('analysing');
+    await new Promise((r) => setTimeout(r, 30)); // let "Analysing" paint before the synthesis blocks the thread
+    const x = demoClip('enrol', DEMO_SR);
+    setLastTake({ x, sr: DEMO_SR, kind: 'enrol' });
+    await finishEnrol(x, DEMO_SR);
+  }
+
+  /** Sample fan: the same check path as a WAV upload, fed with a synthetic healthy or imbalanced clip. */
+  async function demoCheck(clip: DemoClip) {
+    if (!fp || !claim()) return;
+    setError(null);
+    setKind('check');
+    setResult(null);
+    setExpl(null);
+    setPhase('analysing');
+    await new Promise((r) => setTimeout(r, 30));
+    const x = demoClip(clip, fp.sr);
+    setLastTake({ x, sr: fp.sr, kind: 'check' });
+    await finishCheck(x, 'demo');
+  }
+
+  // a sample machine made on the home screen enrols itself once, as soon as it opens
+  useEffect(() => {
+    if (machine.sample && !machine.fingerprint && !autoEnrolled.current) {
+      autoEnrolled.current = true;
+      void enrolDemo();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function onUpload(file: File) {
     if (!claim()) return;
@@ -263,13 +315,21 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
     const text = [
       `Kaan report: ${machine.name} (${machine.type})`,
       `${new Date(r.at).toLocaleString()}`,
+      r.source === 'demo' ? 'Source: synthetic clip (computer-generated), not a real machine' : '',
       `Verdict: ${VERDICT_TEXT[r.verdict].en} (${r.ratio.toFixed(1)}x its normal variation)`,
       r.modDb >= MOD_NOTE_DB ? `Rhythmic wobble at ${r.modPeakHz.toFixed(1)} Hz, +${Math.round(r.modDb)} dB` : '',
       expl ? `${expl.title}: ${expl.detail}\nNext step: ${expl.nextStep}` : '',
       expl?.disclaimer ?? '',
     ].filter(Boolean).join('\n');
+    setError(null);
+    setStatus(null);
     if (navigator.share) navigator.share({ title: 'Kaan report', text }).catch(() => undefined);
-    else navigator.clipboard?.writeText(text).then(() => setError('Report copied to the clipboard.'));
+    else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(
+        () => setStatus('Report copied to the clipboard.'),
+        () => setError('Could not copy the report. Your browser blocked clipboard access.'),
+      );
+    } else setError('Sharing is not available in this browser. Take a screenshot of the result instead.');
   }
 
   const busy = phase !== 'idle';
@@ -282,16 +342,29 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
       <header className="machine-head">
         <div>
           <h2>{machine.name}</h2>
-          <p className="muted">{machine.type}{fp ? ` · fingerprint ${Math.round(fp.seconds)} s at ${fp.sr / 1000} kHz` : ' · not enrolled yet'}</p>
+          <p className="muted">{machine.type}{machine.sample ? ' · synthetic sample' : ''}{fp ? ` · fingerprint ${Math.round(fp.seconds)} s at ${fp.sr / 1000} kHz` : ' · not enrolled yet'}</p>
         </div>
         {lastCheck && <span className={`pill ${lastCheck.verdict}`}>{VERDICT_TEXT[lastCheck.verdict][lang]}</span>}
       </header>
 
       {error && <p className="notice" role="alert">{error} <button className="link" onClick={() => setError(null)}>Dismiss</button></p>}
+      {status && <p className="notice" role="status">{status} <button className="link" onClick={() => setStatus(null)}>Dismiss</button></p>}
 
       {phase === 'idle' && (
         <div className="actions">
-          {!fp ? (
+          {machine.sample ? (
+            <>
+              <p className="notice small">Synthetic sample fan: computer-generated sound, not a real machine. It lets you see the full flow without a fan.</p>
+              {!fp ? (
+                <button className="primary big" onClick={enrolDemo}>Enrol the synthetic healthy clip</button>
+              ) : (
+                <>
+                  <button className="primary big" onClick={() => demoCheck('healthy')}>Healthy check (synthetic)</button>
+                  <button className="primary big" onClick={() => demoCheck('imbalance')}>Imbalance check (synthetic)</button>
+                </>
+              )}
+            </>
+          ) : !fp ? (
             <>
               {outdated && <p className="notice">Kaan's scoring was updated, so this machine needs a new healthy recording. Its old history is kept.</p>}
               <p>Record the machine once while it is running <b>normally</b>. This becomes its own sound fingerprint.</p>
@@ -302,12 +375,17 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
             <>
               <button className="primary big" onClick={startCheck}>Check now ({CHECK_SECONDS} s)</button>
               <button className="secondary" onClick={startLive}>Live view</button>
-              <button className="link" onClick={() => startEnrol(false)}>Re-enrol (machine is healthy now)</button>
+              <button className="link" onClick={() => {
+                if (machine.checks.length > 0 && !window.confirm(`Re-enrolling replaces the healthy fingerprint and clears this machine's ${machine.checks.length} saved check${machine.checks.length === 1 ? '' : 's'}. Continue?`)) return;
+                void startEnrol(false);
+              }}>Re-enrol (machine is healthy now)</button>
             </>
           )}
-          <button className="link" onClick={() => { setUploadKind(fp ? 'check' : 'enrol'); fileInput.current?.click(); }}>
-            Upload a recording instead
-          </button>
+          {!machine.sample && (
+            <button className="link" onClick={() => { setUploadKind(fp ? 'check' : 'enrol'); fileInput.current?.click(); }}>
+              Upload a recording instead
+            </button>
+          )}
           <input ref={fileInput} type="file" accept="audio/*,.wav" hidden
             onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void onUpload(f); }} />
         </div>
@@ -357,6 +435,7 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
             <span className={`pill big ${result.rec.verdict}`}>{VERDICT_TEXT[result.rec.verdict][lang]}</span>
             <span className="ratio"><b>{result.rec.ratio.toFixed(1)}x</b> its normal variation</span>
           </div>
+          {result.rec.source === 'demo' && <p className="muted small">Synthetic clip (computer-generated), not a real machine.</p>}
           {result.rec.modDb >= MOD_NOTE_DB && (
             <p className="mod-note">Rhythmic wobble at <b>{result.rec.modPeakHz.toFixed(1)} Hz</b>, <b>+{Math.round(result.rec.modDb)} dB</b> vs healthy</p>
           )}
@@ -398,7 +477,7 @@ export function MachineView({ machine, onChange, onBack }: { machine: Machine; o
               <li key={c.id}>
                 <span className={`dot-inline ${c.verdict}`} />
                 <span>{new Date(c.at).toLocaleString()}</span>
-                <span className="muted">{c.ratio.toFixed(1)}x{c.source === 'file' ? ' · file' : ''}</span>
+                <span className="muted">{c.ratio.toFixed(1)}x{c.source === 'file' ? ' · file' : c.source === 'demo' ? ' · synthetic' : ''}</span>
               </li>
             ))}
           </ol>
