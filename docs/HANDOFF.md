@@ -27,6 +27,11 @@ Details: tests/audit-log.md. Plan: docs/plan.md. One-page summary: docs/build-br
   docs/devfolio-submission.md; tsbuildinfo untracked. Opus review: no blockers, 4 fixes applied.
   37/37 tests, typecheck and build pass.
 
+- Sun 13 Dec 19:00-19:40: pushed to https://github.com/abhi-0404/kaan (public), deployed to
+  https://kaan-nine.vercel.app (Vercel project "kaan", root src, no FEATHERLESS_API_KEY yet, so built-in text).
+  Fixed /api/explain crash on Vercel (Node ESM needs .js import extensions); verified 200 in en/hi/or.
+  Devfolio application shows "MISSED" (final submit never clicked); user is emailing the organisers.
+
 ## Left
 1. Real-fan spike (go/no-go) with the user and a phone: tests/spike-protocol.md (Test kit in the app).
 2. Live-overlay dry run with the paper strip; tune/freeze scoring constants on the spike data.
