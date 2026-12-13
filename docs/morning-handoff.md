@@ -2,7 +2,9 @@
 
 Status at 01:15 IST: **the MVP and the wow feature are built, tested and reviewed twice.** They have not
 been tried on a real phone or a real fan yet, because that needs you. Deadline: submit by Sun 13 Dec
-10:00 IST (hard close 12:00).
+20:00 IST (hard close 21:00).
+
+> Correction (Sun 13 Dec 16:10): this note originally said 10:00 target and 12:00 hard close. That was a misread of the schedule. The real end is Sun 13 Dec 21:00 IST, internal target 20:00.
 
 ## 1. What is built and verified
 | Feature | State | Verified by |
@@ -74,7 +76,7 @@ Then in the app:
 ## 5. Decisions waiting for you
 | # | Decision | My recommendation |
 |---|---|---|
-| 1 | Create a **public GitHub repo** and push (Devfolio needs a repo link) | Yes, before Sun 09:00. I have not pushed anything. |
+| 1 | Create a **public GitHub repo** and push (Devfolio needs a repo link) | Yes, before Sun 19:00. I have not pushed anything. |
 | 2 | **Deploy to Vercel** (project root `src/`, env `FEATHERLESS_API_KEY`) so judges can open it on HTTPS | Yes, after the spike passes. Not done: needs your approval and login. |
 | 3 | Keep `@types/react` 19.2.13 and `@types/react-dom` 19.2.3 (already on disk, dev only) | Yes. Needed to compile; not on your list by name. |
 | 4 | meyda was approved but **not used** (own DSP matches the Python reference exactly) | Leave it out. |
@@ -89,5 +91,5 @@ Then in the app:
 
 ## 7. Still to do today and Sunday (from docs/plan.md)
 Today: run the spike, do a live-overlay dry run with the paper strip, then deploy.
-Sunday 06:30-10:00: record the 2:30 demo video (script in plan.md section 5), the Devfolio description
+Sunday (by 20:00): record the 2:30 demo video (script in plan.md section 5), the Devfolio description
 and a short deck, do a final reviewer pass, submit, then publish on Fueler.

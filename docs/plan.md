@@ -12,7 +12,10 @@ works on any machine from day one. Numbers come from signal processing; an open-
 (Featherless) only explains them in English, Hindi or Odia.
 
 ## 2. Timeline (IST)
-Hacking: Sat 12 Dec 00:00 to Sun 13 Dec 12:00 (36 h). **Internal submission deadline: Sun 10:00.**
+Hacking: Sat 12 Dec 00:00 to **Sun 13 Dec 21:00 IST**. **Internal submission target: Sun 13 Dec 20:00.**
+
+> Correction (Sun 13 Dec 16:10): the earlier end time of 12:00 (and internal 10:00) was a misread of the schedule. The real end is Sun 21:00 IST, target 20:00. Times in the table below are the original plan.
+
 No product code before Sat 00:00. Planning, research and account setup are allowed now.
 
 | Block | Time | Goal | Exit check |
@@ -25,8 +28,8 @@ No product code before Sat 00:00. Planning, research and account setup are allow
 | H20-24 | Sat 20:00-24:00 | Test + audit pass 1, fix pass; deploy preview on HTTPS | tests/audit-log.md has no open P0 |
 | H24-28 | Sun 00:00-04:00 | Benchmark slide (optional, see 5); trend line; contact mode + WAV upload fallback; PWA install | Fallback demo path works offline |
 | Sleep | Sun 04:00-06:30 | Rest | |
-| H30-34 | Sun 06:30-10:00 | Record demo video, write README + Devfolio description, deck, reviewer pass, submit | Submitted by 10:00 |
-| Buffer | Sun 10:00-12:00 | Fix only what blocks submission; publish on Fueler | |
+| H30-34 | Sun 06:30-10:00 | Record demo video, write README + Devfolio description, deck, reviewer pass, submit | Submitted by 20:00 (corrected, was 10:00) |
+| Buffer | Sun 10:00-21:00 (corrected, was 12:00) | Fix only what blocks submission; publish on Fueler | |
 
 If the H3 gate fails: first try contact mode (phone resting on the fan base) and the accelerometer.
 If that also fails by H5, switch to C AuditLens (plan B in docs/concepts.md).
@@ -67,7 +70,7 @@ If that also fails by H5, switch to C AuditLens (plan B in docs/concepts.md).
 1. 0:00 Hook: "This pump dealer sells 400 motors a year. Each breakdown costs a farmer a week. The
    sensor to predict it costs more than the motor."
 2. 0:20 Enrol: phone near a desk fan, 20 s, baseline saved.
-3. 0:45 Healthy check: green. Then talk loudly next to it: still green (loudness-normalised, no false alarm).
+3. 0:45 Healthy check: green. (Unverified claim, do not demo until tested on a real fan: talking loudly nearby stays green because loudness is normalised out.)
 4. 1:05 Tape a paper strip to one blade, re-check: **Check now**, live overlay lights up.
 5. 1:30 Explanation appears in Odia and English: "imbalance likely, check the blade or mounting".
 6. 1:50 Business: buyers are pump/motor dealers and rewinding shops selling maintenance contracts;

@@ -8,7 +8,9 @@ Full detail: docs/plan.md. Test gate: tests/spike-protocol.md.
 - Why it wins: no sensor hardware, no training data, works on any machine from day one,
   explanations in English, Hindi and Odia.
 
-## What gets built (36 h, Sat 12 Dec 00:00 to Sun 13 Dec 12:00 IST)
+## What gets built (Sat 12 Dec 00:00 to Sun 13 Dec 21:00 IST; target 20:00)
+
+Note: the earlier 12:00 end was a misread, corrected Sun 13 Dec 16:10.
 | Part | What it does | Priority |
 |---|---|---|
 | Capture | Phone mic via getUserMedia, echo/noise/gain processing OFF, 48 kHz, Meyda features | MVP |
@@ -31,7 +33,7 @@ Faulted fan (paper strip on a blade) must score at least 2x the worst healthy ta
 Fails: contact mode, then accelerometer, then switch to plan B (AuditLens) by 05:00.
 Overnight the build checks this on the DCASE fan data; the real-fan test needs the user and a phone.
 
-## Deliverables (submit by Sun 10:00 IST, hard close 12:00)
+## Deliverables (submit by Sun 13 Dec 20:00 IST target, hard close 21:00; earlier 10:00 and 12:00 were a misread, corrected Sun 16:10)
 Working app, public GitHub repo, 2:30 demo video (script in plan.md section 5), README,
 Devfolio description, short deck with the business case. Publish on Fueler for the bounty.
 

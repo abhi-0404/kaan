@@ -1,6 +1,9 @@
 # Handoff
 
 Read first: **docs/morning-handoff.md** (status, how to run, what the user must do, open decisions).
+
+> Correction (Sun 13 Dec 16:10): earlier notes said 12:00 as the end and 10:00 as target. That was a misread. Real end: Sun 13 Dec 21:00 IST, internal target 20:00.
+
 Details: tests/audit-log.md. Plan: docs/plan.md. One-page summary: docs/build-brief.md.
 
 ## Done
@@ -18,12 +21,18 @@ Details: tests/audit-log.md. Plan: docs/plan.md. One-page summary: docs/build-br
   - 35/35 tests, typecheck and build pass; two Opus review rounds, all findings fixed.
   - DCASE proxy is close to chance (AUC 0.48-0.65): not evidence either way for the real demo.
 
+- Sun 13 Dec 16:10-19:00 (uncommitted until the user approves): deadline corrected to 21:00 IST; Opus audit;
+  "Try with a sample fan (synthetic)" button (lib/demoAudio.ts + 2 tests); live wobble window 8 s;
+  re-enrol confirm; live sample-rate guard; share status and synthetic label; AI-loading fix; judge README;
+  docs/devfolio-submission.md; tsbuildinfo untracked. Opus review: no blockers, 4 fixes applied.
+  37/37 tests, typecheck and build pass.
+
 ## Left
 1. Real-fan spike (go/no-go) with the user and a phone: tests/spike-protocol.md (Test kit in the app).
 2. Live-overlay dry run with the paper strip; tune/freeze scoring constants on the spike data.
 3. Featherless key (optional), native proofreading of the Hindi/Odia text.
 4. Needs approval: public GitHub repo + push, Vercel deploy.
-5. Sunday: demo video, Devfolio text, deck, final review, submit by 10:00, Fueler.
+5. Sunday: demo video, Devfolio text, deck, final review, submit by Sun 20:00 IST (hard close 21:00), Fueler.
 
 ## Approvals (given by the user on Fri 11 Dec 2026)
 - Packages: vite@7.3.8, react@19.2.4, react-dom@19.2.4, typescript@5.9.3, @vitejs/plugin-react@4.7.0,

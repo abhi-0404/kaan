@@ -14,10 +14,10 @@ Source: https://hackodisha-6a.devfolio.co/overview, /prizes, /schedule (fetched 
 |---|---|
 | Fri 11 Dec 2026, 10:00 PM | **Registrations close** (hard deadline, today) |
 | Sat 12 Dec 2026, 12:00 AM | Hacking starts |
-| Sun 13 Dec 2026, 12:00 PM | Hacking ends (treat as submission deadline; no separate one listed) |
-| Sun 3 Jan 2027, 8:00 PM | Results |
+| Sun 13 Dec 2026, 9:00 PM | Hacking ends (treat as submission deadline). Corrected on Sun 13 Dec 16:10 from the live /schedule page; the earlier 12:00 PM was wrong |
+| Sat 9 Jan 2027, 8:00 PM | Results (per live /schedule on Sun 13 Dec) |
 
-Internal submission target: **Sun 13 Dec, 10:00 AM** (2-hour buffer).
+Internal submission target: **Sun 13 Dec, 8:00 PM** (1-hour buffer).
 
 ## Themes / tracks
 None published. Open innovation: "tackle real-world challenges".
