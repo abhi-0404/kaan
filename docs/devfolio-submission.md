@@ -51,12 +51,12 @@ zero because the signal processing runs on the device.
 - PWA service worker (installable, offline)
 - Vercel serverless function (`/api/explain`)
 - Featherless, Qwen2.5-7B-Instruct
-- Vitest (35+ unit tests)
+- Vitest (37 unit tests)
 - Python numpy reference (parity tests, DCASE benchmark)
 
 ## Links checklist
-- [ ] GitHub repo (public): TODO
-- [ ] Live URL (HTTPS, Vercel): TODO (also paste into README `LIVE_URL`)
+- [x] GitHub repo (public): https://github.com/abhi-0404/kaan
+- [x] Live URL (HTTPS, Vercel): https://kaan-nine.vercel.app
 - [ ] Demo video (2:30): TODO (also paste into README `VIDEO_URL`)
 - [ ] Fueler proof-of-work post: TODO
 - [ ] Screenshots in `docs/screenshots/` (home, live view, Odia result): TODO

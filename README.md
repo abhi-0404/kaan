@@ -6,12 +6,12 @@ Built for HackOdisha 6.0.
 
 | | |
 |---|---|
-| Live app | `LIVE_URL` (TODO: paste the Vercel URL) |
+| Live app | https://kaan-nine.vercel.app |
 | 2:30 demo video | `VIDEO_URL` (TODO: paste the link) |
 
 ## Judge it in 60 seconds
 
-1. Open `LIVE_URL` on a laptop or in Android Chrome.
+1. Open https://kaan-nine.vercel.app on a laptop or in Android Chrome.
 2. Tap **Try with a sample fan (synthetic)**. A healthy fingerprint is created with no microphone needed.
 3. Run a **Healthy check**: expect a green **Healthy**.
 4. Run an **Imbalance check**: expect **Check now**, "Likely imbalance", and a wobble near 20 Hz.
