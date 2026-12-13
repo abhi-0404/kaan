@@ -3,7 +3,7 @@
 import {
   cacheKey, classify, disclaimer, LANG_NAMES, parseRequest, templateExplain,
   type ExplainRequest, type Explanation,
-} from '../src/lib/diagnose';
+} from '../src/lib/diagnose.js';
 
 export interface ExplainEnv {
   client?: string;

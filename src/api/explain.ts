@@ -1,5 +1,5 @@
 // Vercel serverless function: POST /api/explain. Key stays server-side (FEATHERLESS_API_KEY).
-import { handleExplain } from '../server/explain-core';
+import { handleExplain } from '../server/explain-core.js';
 
 declare const process: { env: Record<string, string | undefined> };
 
