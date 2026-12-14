@@ -87,3 +87,27 @@ export function demoClip(kind: DemoClip, sr = DEMO_SR): Float32Array {
   }
   return x;
 }
+
+/**
+ * The sound for the demo's live view: the imbalanced fan plus a bearing whine and a low rumble, so the
+ * changed bands are easy to see turning red. Synthetic like every other clip here.
+ */
+export function liveFaultClip(sr = DEMO_SR): Float32Array {
+  const key = `live@${sr}`;
+  let x = cache.get(key);
+  if (!x) {
+    const base = demoClip('imbalance', sr);
+    x = new Float32Array(base.length);
+    const w = 2 * Math.PI;
+    let peak = 0;
+    for (let i = 0; i < base.length; i++) {
+      const t = i / sr;
+      const v = base[i] + 0.1 * Math.sin(w * 3150 * t) + 0.07 * Math.sin(w * 5300 * t) + 0.12 * Math.sin(w * 160 * t);
+      x[i] = v;
+      peak = Math.max(peak, Math.abs(v));
+    }
+    for (let i = 0; i < x.length; i++) x[i] = (0.6 * x[i]) / peak;
+    cache.set(key, x);
+  }
+  return x;
+}

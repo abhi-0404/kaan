@@ -10,3 +10,10 @@ __pycache__/
 .claude/scheduled_tasks.lock
 demo/audio/
 *.tsbuildinfo
+
+pitch/node_modules/
+pitch/out/
+pitch/video/clips/
+pitch/video/audio/
+pitch/video/frames/
+pitch/video/tmp/

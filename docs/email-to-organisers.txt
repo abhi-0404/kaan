@@ -1,0 +1,20 @@
+TO: (reply to the HO6 Team email in Gmail; if writing new, send to webwiz.nitrkl@gmail.com)
+SUBJECT: Re: Kaan - PPT and demo video links (HackOdisha 6.0)
+
+Dear HO6 Team,
+
+Thank you so much for considering my submission. Here are the links:
+
+PPT (pitch deck): https://kaan-nine.vercel.app/deck/
+  (PDF: https://kaan-nine.vercel.app/deck/Kaan-HackOdisha6.pdf , PPTX: https://kaan-nine.vercel.app/deck/Kaan-HackOdisha6.pptx)
+Demo video: https://kaan-nine.vercel.app/video/
+
+Live app (try it in 30 seconds, no machine needed): https://kaan-nine.vercel.app
+GitHub: https://github.com/abhi-0404/kaan
+
+Kaan ("ear") lets a small shop in Odisha check a fan, motor or pump just by listening with a phone. You record the healthy sound once, and later 10-second checks tell you in Odia, Hindi or English whether the machine sounds normal or needs a mechanic. Everything runs on the phone and the audio never leaves it.
+
+Please let me know if you need anything else.
+
+Regards,
+Abhishek Kumar

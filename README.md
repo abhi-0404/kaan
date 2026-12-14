@@ -7,16 +7,22 @@ Built for HackOdisha 6.0.
 | | |
 |---|---|
 | Live app | https://kaan-nine.vercel.app |
-| 2:30 demo video | `VIDEO_URL` (TODO: paste the link) |
+| 2:30 demo video | https://kaan-nine.vercel.app/video/ |
+| Pitch deck | https://kaan-nine.vercel.app/deck/ |
 
 ## Judge it in 60 seconds
 
-1. Open https://kaan-nine.vercel.app on a laptop or in Android Chrome.
-2. Tap **Try with a sample fan (synthetic)**. A healthy fingerprint is created with no microphone needed.
-3. Run a **Healthy check**: expect a green **Healthy**.
-4. Run an **Imbalance check**: expect **Check now**, "Likely imbalance", and a wobble near 20 Hz.
-5. Switch the explanation between English, Hindi and Odia.
-6. On a real fan: open **Live view**, tape a paper strip on one blade, and watch the changed bands turn red.
+1. Open https://kaan-nine.vercel.app on a laptop or in Android Chrome. Pick English, Hindi or Odia in the header.
+2. Tap **Try in 30 seconds (sample fan)**. It runs by itself with step captions and needs no microphone:
+   it adds a synthetic fan, learns its healthy sound, runs a **Healthy** check, then an **imbalance** check
+   that shows **Check now** with the plain-words explanation, then opens the **live view** where the changed
+   bands turn red. Everything on screen is labelled "Sample (synthetic) fan".
+3. On the result, tap **Listen** to hear the verdict and explanation read aloud in the chosen language.
+4. On a real fan: add a machine, enrol its healthy sound, open **Live view**, tape a paper strip on one blade
+   and watch the changed bands turn red.
+
+Shortcuts: `?autodemo=1` starts the guided demo on load, `?lang=or` (or `hi`, `en`) picks the language,
+`?dev=1` shows the developer test-kit link.
 
 ## The problem
 
@@ -124,11 +130,9 @@ a score keeps creeping up, more languages, iPhone support.
 
 ## Screenshots
 
-TODO: add `docs/screenshots/home.png`, `docs/screenshots/live-view.png`, `docs/screenshots/result-odia.png`.
-
-![Home](docs/screenshots/home.png)
-![Live view](docs/screenshots/live-view.png)
-![Result in Odia](docs/screenshots/result-odia.png)
+| Home | Check now | Odia result | Live view |
+|---|---|---|---|
+| ![Home](docs/screenshots/home.png) | ![Check now](docs/screenshots/result-check-now.png) | ![Result in Odia](docs/screenshots/result-odia.png) | ![Live view](docs/screenshots/live-view.png) |
 
 ## Repo layout
 

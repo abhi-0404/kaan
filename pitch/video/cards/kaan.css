@@ -1,0 +1,39 @@
+@font-face { font-family: "KaanDin"; src: url("file:///C:/Windows/Fonts/bahnschrift.ttf") format("truetype"), local("Bahnschrift"); font-weight: 300 700; font-stretch: 75% 100%; }
+:root {
+  --cream: #F4F1EA; --ink: #1C1F22; --steel: #5B6670; --rule: #D6D0C4;
+  --yellow: #F2B705; --laterite: #B5523B; --ok: #2E7D32; --watch: #E08A00; --bad: #C62828;
+  --panel: #15181B; --mute: #8D979F; --cream-dim: #A9A69D; --sand: #EFEBE1;
+  --din: "KaanDin", "Bahnschrift", "Arial Narrow", sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  --indic: "Nirmala UI", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0c0d0e; width: 1920px; height: 1080px; overflow: hidden; }
+body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--cream); }
+.slide.dark { background: var(--panel); color: var(--cream); }
+#stage, #chrome, #wipe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#chrome, #wipe { pointer-events: none; }
+.abs { position: absolute; }
+.hdr, .ftr { position: absolute; left: 120px; right: 120px; font: 500 18px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--steel); display: flex; justify-content: space-between; }
+.hdr { top: 52px; padding-bottom: 20px; }
+.hdr .line { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rule); }
+.ftr { bottom: 44px; }
+.hdr b { color: var(--ink); font-weight: 600; }
+.dark .hdr .line { background: #2c3135; } .dark .hdr, .dark .ftr { color: var(--mute); } .dark .hdr b { color: var(--cream); }
+.prog { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--rule); }
+.dark .prog { background: #2c3135; }
+.prog i { display: block; height: 100%; width: 0; background: var(--yellow); }
+.din { font-family: var(--din); font-stretch: 78%; font-weight: 650; letter-spacing: -.005em; line-height: .94; }
+.mono { font-family: var(--mono); font-size: 18px; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); font-weight: 500; line-height: 1.5; }
+.dark .mono { color: var(--mute); }
+.body { font-size: 30px; line-height: 1.42; color: var(--ink); }
+.dark .body { color: #D9D5CB; }
+.indic { font-family: var(--indic); }
+.steel { color: var(--steel); } .yl { color: var(--yellow); } .lat { color: var(--laterite); } .okc { color: var(--ok); } .badc { color: var(--bad); }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em 0 .14em; margin: -.1em 0 -.14em; }
+.wi { display: inline-block; will-change: transform; }
+svg { display: block; overflow: visible; }
+text { font-family: var(--mono); }
+.nw { white-space: nowrap; }

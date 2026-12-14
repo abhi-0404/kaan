@@ -56,3 +56,10 @@ pnpm test
 pnpm dev        # http://localhost:5173 (phone: chrome://inspect port forwarding 5173)
 ```
 Python: `uv run --offline --no-project --with numpy==2.5.5 python -I tests/proxy/kaan_score.py <dcase|spike|parity> <path>`
+
+## UI redesign (workshop gauge panel)
+- New design system in `src/src/styles.css`; i18n in `lib/i18n.ts` (en/hi/or, header switch, persisted); verdict gauge,
+  listening ring, placement diagram, machines dashboard, Listen (speechSynthesis), guided demo (`components/Demo.tsx`).
+- URL switches: `?autodemo=1` (guided demo on load), `?lang=en|hi|or`, `?dev=1` (shows the Test kit link).
+- Screenshots: build, `pnpm preview` (4173), then from `pitch/`: `node shots/capture.mjs` (PNGs in `pitch/shots/`).
+- Hindi and Odia UI strings are drafts: a native speaker should proofread `lib/i18n.ts`.

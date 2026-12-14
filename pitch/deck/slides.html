@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kaan: HackOdisha 6.0 pitch</title>
+<style>
+@font-face { font-family: "KaanDin"; src: url("file:///C:/Windows/Fonts/bahnschrift.ttf") format("truetype"), local("Bahnschrift"); font-weight: 300 700; font-stretch: 75% 100%; }
+
+:root {
+  --cream: #F4F1EA; --ink: #1C1F22; --steel: #5B6670; --rule: #D6D0C4;
+  --yellow: #F2B705; --laterite: #B5523B; --ok: #2E7D32; --watch: #E08A00; --bad: #C62828;
+  --panel: #15181B; --mute: #8D979F; --cream-dim: #A9A69D;
+  --din: "KaanDin", "Bahnschrift", "Arial Narrow", sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  --indic: "Nirmala UI", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0c0d0e; }
+body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+@page { size: 1920px 1080px; margin: 0; }
+@media print { html, body { background: none; } .slide { break-after: page; margin: 0 !important; } }
+@media screen { .slide { margin: 0 auto 40px; } }
+
+.slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--cream); }
+.slide.dark { background: var(--panel); color: var(--cream); }
+
+/* chrome */
+.hdr, .ftr { position: absolute; left: 120px; right: 120px; font: 500 18px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--steel); display: flex; justify-content: space-between; }
+.hdr { top: 52px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+.ftr { bottom: 44px; }
+.hdr b { color: var(--ink); font-weight: 600; }
+.dark .hdr { border-color: #2c3135; color: var(--mute); }
+.dark .hdr b { color: var(--cream); }
+.dark .ftr { color: var(--mute); }
+
+/* grid: 12 cols, 118px + 24px gutter, area y 140 to 980 */
+.g { position: absolute; left: 120px; top: 140px; width: 1680px; height: 840px; display: grid; grid-template-columns: repeat(12, 118px); column-gap: 24px; }
+.abs { position: absolute; }
+
+.din { font-family: var(--din); font-stretch: 78%; font-weight: 650; letter-spacing: -.005em; line-height: .94; }
+.mono { font-family: var(--mono); font-size: 18px; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); font-weight: 500; line-height: 1.5; }
+.dark .mono { color: var(--mute); }
+.body { font-size: 30px; line-height: 1.42; color: var(--ink); }
+.dark .body { color: #D9D5CB; }
+.steel { color: var(--steel); }
+.indic { font-family: var(--indic); }
+.yl { color: var(--yellow); } .lat { color: var(--laterite); } .okc { color: var(--ok); } .badc { color: var(--bad); }
+.rule { border-top: 2px solid var(--ink); }
+.dark .rule { border-color: var(--cream); }
+.thin { border-top: 1px solid var(--rule); }
+.dark .thin { border-color: #343a3f; }
+
+/* phone mock */
+.phone { position: absolute; width: 340px; height: 700px; background: var(--ink); border-radius: 54px; padding: 12px; box-shadow: 0 0 0 2px #3a4046 inset; }
+.phone .scr { position: relative; width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #E9E5DB; }
+.phone .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.phone .notch { display: none; position: absolute; top: 24px; left: 50%; width: 92px; height: 26px; margin-left: -46px; background: var(--ink); border-radius: 14px; z-index: 3; }
+.phone .ph { position: absolute; inset: 0; padding: 74px 26px 26px; display: flex; flex-direction: column; gap: 16px; }
+.phone .ph i { display: block; background: #D8D3C7; border-radius: 6px; height: 22px; }
+.phone .ph i.big { height: 120px; } .phone .ph i.mid { height: 64px; } .phone .ph i.w6 { width: 60%; }
+.phone .ph span { margin-top: auto; font: 500 15px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+.phone.dk .scr { background: #1b1f23; } .phone.dk .ph i { background: #2b3136; } .phone.dk .ph span { color: var(--mute); }
+
+.pill { display: inline-flex; align-items: center; gap: 12px; font: 600 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 12px 20px; border: 2px solid currentColor; border-radius: 40px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: currentColor; }
+svg { display: block; overflow: visible; }
+text { font-family: var(--mono); }
+</style>
+</head>
+<body>
+
+<!-- 01 TITLE -->
+<section class="slide dark" id="s01">
+  <div class="hdr"><span><b>HackOdisha 6.0</b> / Solo build</span><span>01 / 12</span></div>
+  <div class="abs din" style="left:104px; top:196px; font-size:560px; line-height:.8; color:var(--cream); font-stretch:75%; font-weight:700; letter-spacing:-.02em;">Kaan</div>
+  <div class="abs" style="left:120px; top:690px; width:900px;">
+    <div class="din" style="font-size:78px; line-height:1;">Hear a machine fail<br>before it breaks.</div>
+    <div class="body" style="margin-top:34px; width:760px; font-size:30px;">Machine health by ear, for the small shops of Odisha. One phone, twenty seconds, no sensor.</div>
+  </div>
+  <div class="abs" style="left:1160px; top:150px; width:640px;" id="gauge1"></div>
+  <div class="abs mono" style="left:1160px; top:560px; width:640px; line-height:1.9;">
+    <div style="display:flex; justify-content:space-between; border-top:1px solid #343a3f; padding-top:12px;"><span style="color:#5fae63;">Under 1.5x floor</span><span style="color:var(--cream)">Healthy</span></div>
+    <div style="display:flex; justify-content:space-between; border-top:1px solid #343a3f; padding-top:12px;"><span style="color:var(--watch);">1.5x to 2x</span><span style="color:var(--cream)">Watch</span></div>
+    <div style="display:flex; justify-content:space-between; border-top:1px solid #343a3f; padding-top:12px;"><span style="color:#ee6a6a;">2x and above</span><span style="color:var(--cream)">Check now</span></div>
+  </div>
+  <div class="abs" style="left:1160px; top:800px; width:640px;">
+    <div class="indic" style="font-size:66px; line-height:1; color:var(--cream);">कान <span style="color:var(--steel)">/</span> କାନ</div>
+    <div class="mono" style="margin-top:14px;">Kaan: the word for ear, in Hindi and Odia</div>
+  </div>
+  <div class="abs" style="left:0; right:0; bottom:0; height:30px;" id="haz1"></div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="slide" id="s02">
+  <div class="hdr"><span><b>Kaan</b> / The problem</span><span>02 / 12</span></div>
+  <div class="g">
+    <div style="grid-column:1 / span 8; grid-row:1;">
+      <div class="din" style="font-size:150px;">When the pump stops, the shop stops.</div>
+    </div>
+    <div style="grid-column:10 / span 3; grid-row:1; padding-top:14px;">
+      <div class="mono">One vibration sensor</div>
+      <div class="din lat" style="font-size:158px; margin-top:8px; letter-spacing:-.01em;">Rs 10k+</div>
+      <div class="body" style="font-size:26px; margin-top:16px;">per machine, plus a monthly platform fee. Often more than the machine itself is worth.</div>
+    </div>
+    <div style="grid-column:1 / span 6; grid-row:1; align-self:end; padding-bottom:250px;">
+      <div class="body" style="width:740px;">A failed bearing or belt on a borewell pump, a rice-mill motor or a shop fan costs days of work. Small shops cannot afford to watch for it, so they watch nothing.</div>
+    </div>
+    <div style="grid-column:1 / span 12; grid-row:1; align-self:end;">
+      <div class="rule" style="display:grid; grid-template-columns:repeat(3, 1fr); column-gap:24px;">
+        <div style="padding-top:18px;"><div class="mono">M-01</div><div class="din" style="font-size:54px; margin-top:6px;">Borewell pump</div><div id="flat1" style="margin-top:14px;"></div><div class="mono" style="margin-top:6px;">Monitored by: nobody</div></div>
+        <div style="padding-top:18px;"><div class="mono">M-02</div><div class="din" style="font-size:54px; margin-top:6px;">Rice-mill motor</div><div id="flat2" style="margin-top:14px;"></div><div class="mono" style="margin-top:6px;">Monitored by: nobody</div></div>
+        <div style="padding-top:18px;"><div class="mono">M-03</div><div class="din" style="font-size:54px; margin-top:6px;">Shop fan</div><div id="flat3" style="margin-top:14px;"></div><div class="mono" style="margin-top:6px;">Monitored by: nobody</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ftr"><span>HackOdisha 6.0</span><span>kaan-nine.vercel.app</span></div>
+</section>
+
+<!-- 03 INSIGHT -->
+<section class="slide" id="s03">
+  <div class="hdr"><span><b>Kaan</b> / The insight</span><span>03 / 12</span></div>
+  <div class="g">
+    <div style="grid-column:1 / span 5; grid-row:1;">
+      <div class="mono">What already exists / 01</div>
+      <div id="wave1" style="margin-top:34px;"></div>
+      <div class="din" style="font-size:104px; margin-top:34px;">A mechanic<br>hears it first.</div>
+      <div class="body" style="margin-top:26px; width:560px;">He knows the healthy sound of a machine, and hears the change before anything breaks.</div>
+    </div>
+    <div style="grid-column:6; grid-row:1; display:flex; justify-content:center; padding-top:360px;">
+      <div class="din" style="font-size:120px; color:var(--rule); font-stretch:100%;">+</div>
+    </div>
+    <div style="grid-column:7 / span 6; grid-row:1; align-self:start; height:690px; padding-left:60px; border-left:1px solid var(--rule);">
+      <div class="mono">What already exists / 02</div>
+      <div id="phone1" style="margin-top:34px;"></div>
+      <div class="din" style="font-size:104px; margin-top:34px;">A phone sits<br>beside it.</div>
+      <div class="body" style="margin-top:26px; width:620px;">A microphone, a fast processor and a browser, already in the pocket of everyone in the shop.</div>
+    </div>
+    <div style="grid-column:1 / span 12; grid-row:1; align-self:end;">
+      <div class="rule" style="padding-top:22px; display:flex; align-items:baseline; gap:32px;">
+        <span class="mono" style="color:var(--ink)">Kaan</span>
+        <span class="din" style="font-size:66px;">Give the phone the mechanic's ear.</span>
+      </div>
+    </div>
+  </div>
+  <div class="ftr"><span>HackOdisha 6.0</span><span>kaan-nine.vercel.app</span></div>
+</section>
+
+<!-- 04 PRODUCT -->
+<section class="slide" id="s04">
+  <div class="hdr"><span><b>Kaan</b> / The product</span><span>04 / 12</span></div>
+  <div class="g">
+    <div style="grid-column:1 / span 12; grid-row:1; height:150px;">
+      <div class="din" style="font-size:112px;">Three steps. <span class="steel">No hardware.</span></div>
+    </div>
+    <!-- step 1 -->
+    <div style="grid-column:1 / span 4; grid-row:1; margin-top:190px;" class="rule">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:16px;"><span class="mono" style="color:var(--ink)">Step 01 / Enrol</span><span class="mono">Machine healthy</span></div>
+      <div class="din" style="font-size:200px; margin-top:26px; color:var(--yellow); line-height:.85;">01</div>
+      <div class="din" style="font-size:58px; margin-top:22px;">Record 20 seconds.</div>
+      <div class="body" style="font-size:28px; margin-top:14px; width:520px;">While the machine is healthy. That sound becomes its own fingerprint.</div>
+      <div id="ring1" style="margin-top:34px;"></div>
+    </div>
+    <!-- step 2 -->
+    <div style="grid-column:5 / span 4; grid-row:1; margin-top:190px;" class="rule">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:16px;"><span class="mono" style="color:var(--ink)">Step 02 / Check</span><span class="mono">Any day</span></div>
+      <div class="din" style="font-size:200px; margin-top:26px; color:var(--yellow); line-height:.85;">02</div>
+      <div class="din" style="font-size:58px; margin-top:22px;">Check for 10 seconds.</div>
+      <div class="body" style="font-size:28px; margin-top:14px; width:520px;">Hold the phone in the same spot. Kaan scores the drift from the fingerprint.</div>
+      <div id="ring2" style="margin-top:34px;"></div>
+    </div>
+    <!-- step 3 -->
+    <div style="grid-column:9 / span 4; grid-row:1; margin-top:190px;" class="rule">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:16px;"><span class="mono" style="color:var(--ink)">Step 03 / Verdict</span><span class="mono">Three languages</span></div>
+      <div class="din" style="font-size:200px; margin-top:26px; color:var(--yellow); line-height:.85;">03</div>
+      <div class="din" style="font-size:58px; margin-top:22px;">Read the verdict.</div>
+      <div class="body" style="font-size:28px; margin-top:14px; width:520px;">Healthy, Watch or Check now, in Odia, Hindi or English.</div>
+      <div style="margin-top:30px; border-left:8px solid var(--bad); background:#EAE5D9; padding:18px 24px;">
+        <div class="mono" style="color:var(--bad); letter-spacing:.14em;">Check now</div>
+        <div class="indic" style="font-size:40px; line-height:1.3; margin-top:2px;">ସମ୍ଭବତଃ ଅସନ୍ତୁଳନ</div>
+        <div class="indic" style="font-size:34px; line-height:1.3; color:var(--steel);">संभवतः असंतुलन</div>
+        <div style="font-size:24px; color:var(--steel); line-height:1.3;">Likely imbalance</div>
+      </div>
+    </div>
+  </div>
+  <div class="ftr"><span>HackOdisha 6.0</span><span>kaan-nine.vercel.app</span></div>
+</section>
+
+<!-- 05 SCREENS -->
+<section class="slide" id="s05">
+  <div class="hdr"><span><b>Kaan</b> / The screens</span><span>05 / 12</span></div>
+  <div class="g">
+    <div style="grid-column:1 / span 4; grid-row:1;">
+      <div class="din" style="font-size:118px;">The whole product, on one phone.</div>
+      <div class="body" style="margin-top:34px; width:440px;">Add a machine, enrol it, check it. One screen per decision, no setup, no account.</div>
+      <div style="margin-top:44px;"><span class="pill okc"><span class="dot"></span>Works offline</span></div>
+    </div>
+  </div>
+  <div id="p1" class="phone" style="left:700px; top:150px;"><div class="notch"></div><div class="scr"><img data-shot="home" data-i="0" alt="Home screen"></div></div>
+  <div id="p2" class="phone" style="left:1080px; top:200px;"><div class="notch"></div><div class="scr"><img data-shot="result" data-i="0" alt="Result screen"></div></div>
+  <div id="p3" class="phone" style="left:1460px; top:150px;"><div class="notch"></div><div class="scr"><img data-shot="demo" data-i="0" alt="Demo screen"></div></div>
+  <div class="abs mono" style="left:700px; top:872px; width:340px;"><span style="color:var(--ink)">A / Home</span><br>Machines and history</div>
+  <div class="abs mono" style="left:1080px; top:922px; width:340px;"><span style="color:var(--ink)">B / Result</span><br>Verdict and likely cause</div>
+  <div class="abs mono" style="left:1460px; top:872px; width:340px;"><span style="color:var(--ink)">C / In Odia</span><br>Same verdict, own language</div>
+  <div class="ftr"><span>HackOdisha 6.0</span><span>kaan-nine.vercel.app</span></div>
+</section>
+
+<!-- 06 WOW -->
+<section class="slide dark" id="s06">
+  <div class="hdr"><span><b>Kaan</b> / The live view</span><span>06 / 12</span></div>
+  <div class="g">
+    <div style="grid-column:1 / span 9; grid-row:1;">
+      <div class="din" style="font-size:112px;">Tape a paper strip on one blade.<br><span class="yl">Watch the sound change.</span></div>
+    </div>
+  </div>
+  <div class="abs" style="left:120px; top:500px; width:1100px;" id="spec"></div>
+  <div class="abs" style="left:120px; top:900px; width:1100px; display:flex; gap:40px;">
+    <span class="mono" style="display:flex; align-items:center; gap:12px;"><span style="width:26px; border-top:3px solid #cfc9bb; display:inline-block;"></span>Healthy fingerprint</span>
+    <span class="mono" style="display:flex; align-items:center; gap:12px;"><span style="width:20px; height:20px; background:#6d757c; display:inline-block;"></span>Live sound</span>
+    <span class="mono" style="display:flex; align-items:center; gap:12px;"><span style="width:20px; height:20px; background:var(--bad); display:inline-block;"></span>Band changed</span>
+    <span class="mono" style="margin-left:auto;">Schematic, 64 mel bands</span>
+  </div>
+  <div id="p4" class="phone dk" style="left:1460px; top:200px; width:340px;"><div class="notch"></div><div class="scr"><img data-shot="live" data-i="0" alt="Live view"></div></div>
+  <div class="abs mono" style="left:1460px; top:918px; width:340px;"><span style="color:var(--cream)">Live view</span><br>Bands turn red as it drifts</div>
+  <div class="ftr"><span>HackOdisha 6.0</span><span>kaan-nine.vercel.app</span></div>
+</section>
+
+<!-- 07 HOW IT WORKS -->
+<section class="slide" id="s07">
+  <div class="hdr"><span><b>Kaan</b> / How it works</span><span>07 / 12</span></div>
+  <div class="g">
+    <div style="grid-column:1 / span 9; grid-row:1;">
+      <div class="din" style="font-size:112px;">Five steps, all on the phone.</div>
+    </div>
+  </div>
+  <div class="abs" style="left:120px; top:330px; width:1680px;" id="flow"></div>
+  <div class="abs" style="left:120px; top:856px; width:1680px; display:grid; grid-template-columns:repeat(3, 1fr); column-gap:48px;">
+    <div class="thin" style="padding-top:14px;"><div class="mono" style="color:var(--ink)">Audio never leaves the phone</div><div class="body" style="font-size:24px; margin-top:6px;">Only a few numbers go out, and only for the wording.</div></div>
+    <div class="thin" style="padding-top:14px;"><div class="mono" style="color:var(--ink)">Numbers come from signal rules</div><div class="body" style="font-size:24px; margin-top:6px;">The score and the likely cause are never from the AI.</div></div>
+    <div class="thin" style="padding-top:14px;"><div class="mono" style="color:var(--ink)">AI only rewords, never decides</div><div class="body" style="font-size:24px; margin-top:6px;">Built-in text covers every language if the AI is down.</div></div>
+  </div>
+  <div class="ftr"><span>HackOdisha 6.0</span><span>kaan-nine.vercel.app</span></div>
+</section>
+
+<!-- 08 HONEST -->
+<section class="slide" id="s08">
+  <div class="hdr"><span><b>Kaan</b> / Honest engineering</span><span>08 / 12</span></div>
+  <div class="g">
+    <div style="grid-column:1 / span 12; grid-row:1;">
+      <div class="din" style="font-size:112px;">We show the number that hurts.</div>
+    </div>
+    <div style="grid-column:1 / span 4; grid-row:1; margin-top:200px;" class="rule">
+      <div class="mono" style="padding-top:16px; color:var(--ink)">A / Tested</div>
+      <div class="din" style="font-size:280px; line-height:.85; margin-top:36px; color:var(--ok);">60</div>
+      <div class="din" style="font-size:50px; margin-top:10px;">unit tests pass</div>
+      <div class="body" style="font-size:26px; margin-top:14px;">A Python reference matches the TypeScript at 16, 44.1 and 48 kHz. Two review rounds, 22 findings, all fixed.</div>
+    </div>
+    <div style="grid-column:6 / span 7; grid-row:1; margin-top:200px;" class="rule">
+      <div class="mono" style="padding-top:16px; color:var(--ink)">B / Benchmarked, DCASE 2020 fan data (AUC, 0.5 is a coin flip)</div>
+      <div id="auc" style="margin-top:16px;"></div>
+      <div class="body" style="font-size:26px; margin-top:6px; width:820px;">Near chance on that proxy. Those clips bury subtle faults under factory noise. Kaan targets clear changes in a normal room, so real fans are next.</div>
+    </div>
+    <div style="grid-column:6 / span 7; grid-row:1; align-self:end; display:flex; align-items:center; gap:28px; padding-top:20px;" class="thin">
+      <span class="pill lat" style="color:var(--laterite); white-space:nowrap;">Sample fan: synthetic</span>
+      <span class="body" style="font-size:26px;">Labelled as synthetic in the app and in every shared report. It detects change, not a named fault.</span>
+    </div>
+  </div>
+  <div class="ftr"><span>HackOdisha 6.0</span><span>kaan-nine.vercel.app</span></div>
+</section>
+
+<!-- 09 BUSINESS -->
+<section class="slide" id="s09">
+  <div class="hdr"><span><b>Kaan</b> / Who pays</span><span>09 / 12</span></div>
+  <div class="g">
+    <div style="grid-column:1 / span 6; grid-row:1; height:840px; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="mono">Per machine, per month</div>
+        <div class="din" style="font-size:236px; line-height:.86; margin-top:20px; white-space:nowrap;">Rs 49<span class="steel">-</span>99</div>
+        <div class="body" style="margin-top:26px; width:640px;">Free for one machine. Sold to the people who look after many, not to farmers directly.</div>
+      </div>
+      <div>
+        <div class="mono" style="margin-bottom:14px;">One sensor against a year of Kaan</div>
+        <div id="cmp"></div>
+        <div class="din" style="font-size:42px; margin-top:22px;">One sensor's price buys 8+ years of Kaan at Rs 99.</div>
+      </div>
+    </div>
+    <div style="grid-column:8 / span 5; grid-row:1; padding-top:12px;">
+      <div class="rule" style="padding:16px 0 26px;"><div class="mono" style="color:var(--ink)">Who pays</div><div class="din" style="font-size:52px; margin-top:8px;">Pump and motor dealers, rewinding shops.</div><div class="body" style="font-size:24px; margin-top:8px;">Workshops with 5 to 50 machines, who sell or buy maintenance contracts.</div></div>
+      <div class="rule" style="padding:16px 0 26px;"><div class="mono" style="color:var(--ink)">Cost to serve</div><div class="din" style="font-size:52px; margin-top:8px;">Near zero.</div><div class="body" style="font-size:24px; margin-top:8px;">The signal maths runs on the phone. At most one small AI call per check.</div></div>
+      <div class="rule" style="padding:16px 0 0;"><div class="mono" style="color:var(--ink)">The gap</div><div class="din" style="font-size:52px; margin-top:8px;">Others need hardware.</div><div class="body" style="font-size:24px; margin-top:8px;">Augury and Petasense ship sensors. Kaan is phone-only, per machine, in Indian languages.</div></div>
+    </div>
+  </div>
+  <div class="ftr"><span>HackOdisha 6.0</span><span>kaan-nine.vercel.app</span></div>
+</section>
+
+<!-- 10 WHY NOW -->
+<section class="slide" id="s10">
+  <div class="hdr"><span><b>Kaan</b> / Why now, why it scales</span><span>10 / 12</span></div>
+  <div class="g">
+    <div style="grid-column:1 / span 9; grid-row:1;">
+      <div class="din" style="font-size:112px;">A browser tab can do all of it.</div>
+    </div>
+    <div style="grid-column:1 / span 12; grid-row:1; margin-top:290px; display:grid; grid-template-columns:repeat(4, 1fr); column-gap:24px;">
+      <div class="rule"><div class="din" style="font-size:200px; margin-top:26px; line-height:.85;">0</div><div class="din" style="font-size:44px; margin-top:16px;">sensors to buy</div><div class="body" style="font-size:24px; margin-top:10px; width:340px;">Any Android phone with Chrome is the whole kit.</div></div>
+      <div class="rule"><div class="din" style="font-size:200px; margin-top:26px; line-height:.85;">3</div><div class="din" style="font-size:44px; margin-top:16px;">languages</div><div class="body" style="font-size:24px; margin-top:10px; width:340px;">English, Hindi and Odia, explained for a non-engineer.</div></div>
+      <div class="rule"><div class="din" style="font-size:200px; margin-top:26px; line-height:.85;">0.25<span style="font-size:80px;"> s</span></div><div class="din" style="font-size:44px; margin-top:16px;">to score a check</div><div class="body" style="font-size:24px; margin-top:10px; width:340px;">A 10 second take, scored in a Web Worker on the phone.</div></div>
+      <div class="rule"><div class="din" style="font-size:200px; margin-top:26px; line-height:.85;">75<span style="font-size:80px;"> kB</span></div><div class="din" style="font-size:44px; margin-top:16px;">whole app, gzipped</div><div class="body" style="font-size:24px; margin-top:10px; width:340px;">Installs from a link as a PWA, then works offline.</div></div>
+    </div>
+    <div style="grid-column:1 / span 12; grid-row:1; align-self:end;">
+      <div class="thin" style="padding-top:20px; display:flex; justify-content:space-between; align-items:baseline;">
+        <span class="din" style="font-size:50px;">Every new machine adds a phone's compute, not a server's.</span>
+        <span class="mono">iPhone Safari: untested</span>
+      </div>
+    </div>
+  </div>
+  <div class="ftr"><span>HackOdisha 6.0</span><span>kaan-nine.vercel.app</span></div>
+</section>
+
+<!-- 11 ROADMAP -->
+<section class="slide" id="s11">
+  <div class="hdr"><span><b>Kaan</b> / Roadmap</span><span>11 / 12</span></div>
+  <div class="g">
+    <div style="grid-column:1 / span 10; grid-row:1;">
+      <div class="din" style="font-size:112px;">From one fan to a dealer's whole customer list.</div>
+    </div>
+  </div>
+  <div class="abs" style="left:120px; top:570px; width:1680px;" id="road"></div>
+  <div class="abs" style="left:120px; top:660px; width:1680px; display:grid; grid-template-columns:repeat(4, 1fr); column-gap:24px;">
+    <div><div class="mono" style="color:var(--ink)">Now</div><div class="din" style="font-size:54px; margin-top:8px;">Live and open.</div><div class="body" style="font-size:27px; margin-top:14px; width:390px;">Enrol, check, live view, three languages, offline. 60 tests pass.</div></div>
+    <div><div class="mono" style="color:var(--ink)">Next</div><div class="din" style="font-size:54px; margin-top:8px;">Prove it on real fans.</div><div class="body" style="font-size:27px; margin-top:14px; width:390px;">Real-fan tests, then frozen thresholds. Native speakers proofread Hindi and Odia.</div></div>
+    <div><div class="mono" style="color:var(--ink)">Then</div><div class="din" style="font-size:54px; margin-top:8px;">A dealer dashboard.</div><div class="body" style="font-size:27px; margin-top:14px; width:390px;">Many machines in one view. A trend alert when a score keeps creeping up.</div></div>
+    <div><div class="mono" style="color:var(--ink)">Later</div><div class="din" style="font-size:54px; margin-top:8px;">More reach.</div><div class="body" style="font-size:27px; margin-top:14px; width:390px;">More languages, and iPhone support.</div></div>
+  </div>
+  <div class="ftr"><span>HackOdisha 6.0</span><span>kaan-nine.vercel.app</span></div>
+</section>
+
+<!-- 12 CLOSE -->
+<section class="slide dark" id="s12">
+  <div class="hdr"><span><b>Kaan</b> / Try it</span><span>12 / 12</span></div>
+  <div class="abs mono" style="left:120px; top:170px; color:var(--yellow); font-size:22px;">Try in 30 seconds</div>
+  <div class="abs din" style="left:114px; top:226px; font-size:236px; font-stretch:75%; font-weight:700; line-height:1; letter-spacing:0; color:var(--cream); white-space:nowrap;">kaan-nine<span class="yl" style="letter-spacing:.012em">.vercel.app</span></div>
+  <div class="abs" style="left:120px; top:600px; width:1680px; display:grid; grid-template-columns:repeat(3, 1fr); column-gap:24px;">
+    <div class="thin" style="padding-top:16px;"><div class="mono" style="color:var(--yellow)">01</div><div class="body" style="font-size:30px; margin-top:6px;">Open the link on a phone or laptop.</div></div>
+    <div class="thin" style="padding-top:16px;"><div class="mono" style="color:var(--yellow)">02</div><div class="body" style="font-size:30px; margin-top:6px;">Tap "Try with a sample fan (synthetic)".</div></div>
+    <div class="thin" style="padding-top:16px;"><div class="mono" style="color:var(--yellow)">03</div><div class="body" style="font-size:30px; margin-top:6px;">Run a Healthy, then an Imbalance check.</div></div>
+  </div>
+  <div class="abs" style="left:120px; top:850px; width:1680px; display:flex; justify-content:space-between; align-items:flex-end;">
+    <div>
+      <div class="din" style="font-size:60px;">Abhishek Kumar</div>
+      <div class="mono" style="margin-top:8px;">Solo builder / HackOdisha 6.0</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="mono" style="color:var(--cream); font-size:22px;">github.com/abhi-0404/kaan</div>
+      <div class="indic" style="font-size:44px; margin-top:6px; color:var(--cream-dim);">कान / କାନ</div>
+    </div>
+  </div>
+  <div class="abs" style="left:0; right:0; bottom:0; height:30px;" id="haz2"></div>
+</section>
+
+<script>
+// ---------- helpers ----------
+const NS = 'http://www.w3.org/2000/svg';
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function polar(cx, cy, r, deg) { const a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }
+function arc(cx, cy, r, d0, d1) { const [x0, y0] = polar(cx, cy, r, d0), [x1, y1] = polar(cx, cy, r, d1); const large = Math.abs(d0 - d1) > 180 ? 1 : 0; return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; }
+function mount(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+
+// ---------- hazard stripe (hard-edged SVG pattern, no gradient) ----------
+function hazard(id) {
+  mount(id, `<svg width="1920" height="30" viewBox="0 0 1920 30"><defs><pattern id="hz${id}" width="60" height="30" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><rect width="30" height="30" fill="#F2B705"/><rect x="30" width="30" height="30" fill="#15181B"/></pattern></defs><rect width="1920" height="30" fill="url(#hz${id})"/></svg>`);
+}
+hazard('haz1'); hazard('haz2');
+
+// ---------- gauge (title) ----------
+(function () {
+  const W = 640, H = 380, cx = 320, cy = 340, r = 290, t = 40;
+  const ang = v => 180 - 60 * v; // 0..3x -> 180..0 deg
+  const zones = [[0, 1.5, '#2E7D32'], [1.5, 2, '#E08A00'], [2, 3, '#C62828']];
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+  zones.forEach(([a, b, c]) => { s += `<path d="${arc(cx, cy, r, ang(a) - 0.8, ang(b) + 0.8)}" fill="none" stroke="${c}" stroke-width="${t}"/>`; });
+  for (let v = 0; v <= 3.001; v += 0.25) {
+    const major = Math.abs(v * 2 - Math.round(v * 2)) < 0.01;
+    const [x0, y0] = polar(cx, cy, r - t / 2 - 10, ang(v)), [x1, y1] = polar(cx, cy, r - t / 2 - (major ? 34 : 22), ang(v));
+    s += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#8D979F" stroke-width="${major ? 3 : 2}"/>`;
+    if (major) { const [lx, ly] = polar(cx, cy, r - t / 2 - 62, ang(v)); s += `<text x="${lx}" y="${ly + 6}" text-anchor="middle" font-size="19" fill="#A9A69D" letter-spacing="1">${v}x</text>`; }
+  }
+  const [nx, ny] = polar(cx, cy, r - 70, ang(2.25));
+  s += `<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#F4F1EA" stroke-width="8" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="20" fill="#F4F1EA"/><circle cx="${cx}" cy="${cy}" r="7" fill="#15181B"/>`;
+  s += `<text x="${cx}" y="${cy + 52}" text-anchor="middle" font-size="17" fill="#8D979F" letter-spacing="3">SCORE VS OWN NOISE FLOOR</text>`;
+  s += `</svg>`;
+  mount('gauge1', s);
+})();
+
+// ---------- flatlines (problem) ----------
+['flat1', 'flat2', 'flat3'].forEach(id => mount(id, `<svg width="520" height="26" viewBox="0 0 520 26"><line x1="0" y1="13" x2="520" y2="13" stroke="#5B6670" stroke-width="2" stroke-dasharray="3 9"/><circle cx="520" cy="13" r="5" fill="#5B6670"/></svg>`));
+
+// ---------- waveform (insight, left) ----------
+(function () {
+  const rn = rng(7), W = 640, H = 190; let pts = [];
+  for (let x = 0; x <= W; x += 2) {
+    const e = 0.55 + 0.25 * Math.sin(x / 90);
+    const y = H / 2 + (Math.sin(x / 7) * 0.6 + Math.sin(x / 3.1) * 0.25 + (rn() - 0.5) * 0.5) * e * (H / 2 - 8);
+    pts.push(`${x},${y.toFixed(1)}`);
+  }
+  mount('wave1', `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}" stroke="#D6D0C4" stroke-width="1"/><polyline points="${pts.join(' ')}" fill="none" stroke="#1C1F22" stroke-width="2.4" stroke-linejoin="round"/></svg>`);
+})();
+
+// ---------- phone drawing (insight, right) ----------
+(function () {
+  const W = 640, H = 190, rn = rng(11);
+  let bars = '';
+  for (let i = 0; i < 40; i++) { const h = 14 + 80 * Math.exp(-i / 22) * (0.7 + rn() * 0.5); bars += `<rect x="${210 + i * 10}" y="${H / 2 + 60 - h}" width="5" height="${h}" fill="${i > 17 && i < 27 ? '#1C1F22' : '#1C1F22'}" opacity="${0.35 + 0.65 * (h / 100)}"/>`; }
+  mount('phone1', `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect x="2" y="2" width="104" height="${H - 4}" rx="22" fill="none" stroke="#1C1F22" stroke-width="3"/><rect x="38" y="14" width="32" height="7" rx="3.5" fill="#1C1F22"/><circle cx="54" cy="${H - 20}" r="6" fill="#F2B705" stroke="#1C1F22" stroke-width="2"/>
+  <path d="M138 ${H / 2 - 28} q20 28 0 56 M160 ${H / 2 - 46} q34 46 0 92" fill="none" stroke="#5B6670" stroke-width="3" stroke-linecap="round"/>${bars}</svg>`);
+})();
+
+// ---------- rings (product) ----------
+function ring(id, frac, label) {
+  const R = 78, C = 2 * Math.PI * R;
+  mount(id, `<svg width="544" height="190" viewBox="0 0 544 190"><circle cx="95" cy="95" r="${R}" fill="none" stroke="#D6D0C4" stroke-width="14"/><circle cx="95" cy="95" r="${R}" fill="none" stroke="#1C1F22" stroke-width="14" stroke-dasharray="${(C * frac).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 95 95)" stroke-linecap="butt"/><text x="95" y="108" text-anchor="middle" font-size="40" font-weight="600" fill="#1C1F22">${label}</text><g stroke="#D6D0C4" stroke-width="2"><line x1="230" y1="95" x2="544" y2="95"/></g><text x="230" y="140" font-size="17" fill="#5B6670" letter-spacing="2">${id === 'ring1' ? 'ROOM CHECK FIRST, 2 S' : 'SCORED IN ABOUT 0.25 S'}</text></svg>`);
+}
+ring('ring1', 1, '20 s'); ring('ring2', 0.5, '10 s');
+
+// ---------- live spectrum (wow) ----------
+(function () {
+  const W = 1100, H = 330, N = 64, rn = rng(21), bw = W / N;
+  const base = i => 0.16 + 0.74 * Math.exp(-Math.pow((i - 14) / 22, 2)) + 0.08 * Math.sin(i / 4.2);
+  let s = `<svg width="${W}" height="${H + 40}" viewBox="0 0 ${W} ${H + 40}">`;
+  for (let g = 0; g <= 4; g++) s += `<line x1="0" y1="${H - g * H / 4}" x2="${W}" y2="${H - g * H / 4}" stroke="#2c3135" stroke-width="1"/>`;
+  let cap = [];
+  for (let i = 0; i < N; i++) {
+    const b = base(i), hz = i >= 16 && i <= 37;
+    const lift = hz ? 0.06 + 0.17 * Math.sin(Math.PI * (i - 16) / 21) + (rn() - 0.5) * 0.05 : (rn() - 0.5) * 0.04;
+    const live = Math.min(0.97, Math.max(0.05, b + lift)), x = i * bw;
+    const bad = hz && lift > 0.09;
+    s += `<rect x="${(x + 2).toFixed(1)}" y="${(H - live * H).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${(live * H).toFixed(1)}" fill="${bad ? '#C62828' : '#6d757c'}"/>`;
+    cap.push([x + bw / 2, H - b * H]);
+  }
+  s += `<polyline points="${cap.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="#e8e3d6" stroke-width="3" stroke-linejoin="round"/>`;
+  // callout
+  const cxm = (27 + 0.5) * bw, top = H - 0.9 * H;
+  s += `<line x1="${cxm}" y1="${top - 8}" x2="${cxm}" y2="-4" stroke="#F2B705" stroke-width="2"/><rect x="${cxm - 150}" y="-48" width="300" height="46" fill="#F2B705"/><text x="${cxm}" y="-17" text-anchor="middle" font-size="22" font-weight="700" fill="#15181B" letter-spacing="1.5">WOBBLE AT 20 Hz</text>`;
+  s += `<text x="0" y="${H + 30}" font-size="16" fill="#8D979F" letter-spacing="2">100 Hz</text><text x="${W}" y="${H + 30}" text-anchor="end" font-size="16" fill="#8D979F" letter-spacing="2">16 kHz</text>`;
+  s += `</svg>`;
+  mount('spec', s);
+})();
+
+// ---------- flow diagram (how it works) ----------
+(function () {
+  const W = 1680, H = 500;
+  const nodes = [
+    ['01', 'Phone mic', 'Web Audio, AudioWorklet', 'Echo cancel and auto gain are switched off.'],
+    ['02', 'Web Worker FFT', '64 mel bands', 'Loudness removed, so only the shape of the sound is kept.'],
+    ['03', 'Own noise floor', 'Enrol take split in half', 'One half scored against the other, per machine.'],
+    ['04', 'Wobble check', 'Envelope, 2 to 60 Hz', 'Catches imbalance a phone mic cannot hear directly.'],
+    ['05', 'Verdict', 'Cut-offs 1.5x and 2x', 'Healthy, Watch or Check now.']
+  ];
+  const nw = 296, gap = 50, y0 = 80;
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+  // on-device bracket
+  s += `<line x1="0" y1="14" x2="${W}" y2="14" stroke="#1C1F22" stroke-width="2"/><rect x="0" y="0" width="276" height="30" fill="#F2B705"/><text x="14" y="21" font-size="17" font-weight="700" fill="#1C1F22" letter-spacing="2.5">ALL ON THE PHONE</text>`;
+  nodes.forEach((n, i) => {
+    const x = i * (nw + gap);
+    const last = i === 4;
+    s += `<rect x="${x}" y="${y0}" width="${nw}" height="230" fill="${last ? '#1C1F22' : '#EFEBE1'}" stroke="${last ? '#1C1F22' : '#D6D0C4'}" stroke-width="1.5"/>`;
+    s += `<text x="${x + 22}" y="${y0 + 40}" font-size="18" fill="${last ? '#F2B705' : '#5B6670'}" letter-spacing="2">${n[0]}</text>`;
+    s += `<text x="${x + 22}" y="${y0 + 98}" font-size="40" font-weight="650" fill="${last ? '#F4F1EA' : '#1C1F22'}" style="font-family:KaanDin,Bahnschrift,sans-serif; font-stretch:78%; letter-spacing:0">${n[1]}</text>`;
+    s += `<text x="${x + 22}" y="${y0 + 134}" font-size="15" fill="${last ? '#A9A69D' : '#5B6670'}" letter-spacing="1">${n[2].toUpperCase()}</text>`;
+    // wrapped caption
+    const words = n[3].split(' '); let line = '', ly = y0 + 174; const lines = [];
+    words.forEach(w => { if ((line + ' ' + w).trim().length > 29) { lines.push(line); line = w; } else line = (line + ' ' + w).trim(); }); lines.push(line);
+    lines.forEach((l, k) => { s += `<text x="${x + 22}" y="${ly + k * 26}" font-size="19" fill="${last ? '#D9D5CB' : '#1C1F22'}" style="font-family:'Segoe UI Variable Text','Segoe UI',sans-serif">${l}</text>`; });
+    if (i < 4) { const ax = x + nw; s += `<line x1="${ax + 6}" y1="${y0 + 115}" x2="${ax + gap - 8}" y2="${y0 + 115}" stroke="#1C1F22" stroke-width="2.5"/><path d="M${ax + gap - 18} ${y0 + 107} L${ax + gap - 6} ${y0 + 115} L${ax + gap - 18} ${y0 + 123}" fill="none" stroke="#1C1F22" stroke-width="2.5"/>`; }
+  });
+  // AI branch, dashed, from verdict
+  const vx = 4 * (nw + gap) + nw / 2;
+  s += `<line x1="${vx}" y1="${y0 + 230}" x2="${vx}" y2="${y0 + 300}" stroke="#B5523B" stroke-width="2.5" stroke-dasharray="6 6"/>`;
+  s += `<text x="${vx - 14}" y="${y0 + 276}" text-anchor="end" font-size="16" fill="#B5523B" letter-spacing="2">NUMBERS ONLY, NO AUDIO</text>`;
+  s += `<rect x="${vx - 360}" y="${y0 + 300}" width="${360 + nw / 2}" height="82" fill="none" stroke="#B5523B" stroke-width="2" stroke-dasharray="6 6"/>`;
+  s += `<text x="${vx - 340}" y="${y0 + 335}" font-size="17" fill="#B5523B" letter-spacing="2">OPTIONAL, OFF THE PHONE</text><text x="${vx - 340}" y="${y0 + 366}" font-size="30" font-weight="650" fill="#1C1F22" style="font-family:KaanDin,Bahnschrift,sans-serif; font-stretch:78%">AI rewords it in your language</text>`;
+  s += `</svg>`;
+  mount('flow', s);
+})();
+
+// ---------- AUC scale (honest) ----------
+(function () {
+  const W = 940, H = 260, lo = 0.4, hi = 0.8, x0 = 0, x1 = 860;
+  const X = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+  for (let v = 0.4; v <= 0.801; v += 0.1) { s += `<line x1="${X(v)}" y1="34" x2="${X(v)}" y2="210" stroke="#D6D0C4" stroke-width="1"/><text x="${X(v)}" y="238" text-anchor="middle" font-size="18" fill="#5B6670">${v.toFixed(1)}</text>`; }
+  s += `<text x="${X(0.5)}" y="16" text-anchor="middle" font-size="16" font-weight="700" fill="#1C1F22" letter-spacing="2">CHANCE</text>`;
+  s += `<text x="${X(0.48)}" y="68" font-size="24" font-weight="600" fill="#1C1F22" style="paint-order:stroke; stroke:#F4F1EA; stroke-width:9px; stroke-linejoin:round">Kaan  0.48 to 0.65</text><rect x="${X(0.48)}" y="78" width="${X(0.65) - X(0.48)}" height="42" fill="#B5523B"/>`;
+  s += `<text x="${X(0.54)}" y="154" font-size="24" font-weight="600" fill="#1C1F22" style="paint-order:stroke; stroke:#F4F1EA; stroke-width:9px; stroke-linejoin:round">Official baseline  0.54 to 0.73</text><rect x="${X(0.54)}" y="164" width="${X(0.73) - X(0.54)}" height="42" fill="#5B6670"/>`;
+  s += `<line x1="${X(0.5)}" y1="26" x2="${X(0.5)}" y2="212" stroke="#1C1F22" stroke-width="2.5"/>`;
+  s += `</svg>`;
+  mount('auc', s);
+})();
+
+// ---------- price comparison (business) ----------
+(function () {
+  const W = 800, bwFull = 640;
+  const sc = v => v / 10000 * bwFull;
+  let s = `<svg width="${W}" height="250" viewBox="0 0 ${W} 250">`;
+  s += `<rect x="0" y="0" width="${bwFull}" height="52" fill="#1C1F22"/><text x="18" y="35" font-size="22" font-weight="600" fill="#F4F1EA" letter-spacing="1">VIBRATION SENSOR, ONE MACHINE: Rs 10,000+</text>`;
+  s += `<rect x="0" y="86" width="${sc(1188).toFixed(1)}" height="52" fill="#F2B705"/><text x="${sc(1188) + 18}" y="119" font-size="22" font-weight="600" fill="#1C1F22" letter-spacing="1">KAAN, A YEAR AT Rs 99: Rs 1,188</text>`;
+  s += `<rect x="0" y="172" width="${sc(588).toFixed(1)}" height="52" fill="#F2B705"/><text x="${sc(588) + 18}" y="205" font-size="22" font-weight="600" fill="#1C1F22" letter-spacing="1">A YEAR AT Rs 49: Rs 588</text>`;
+  s += `</svg>`;
+  mount('cmp', s);
+})();
+
+// ---------- roadmap ----------
+(function () {
+  const W = 1680, colw = (1680 - 3 * 24) / 4;
+  let s = `<svg width="${W}" height="60" viewBox="0 0 ${W} 60"><line x1="0" y1="30" x2="${W}" y2="30" stroke="#1C1F22" stroke-width="2"/>`;
+  for (let i = 0; i < 4; i++) {
+    const x = i * (colw + 24);
+    if (i === 0) s += `<circle cx="${x + 14}" cy="30" r="14" fill="#F2B705" stroke="#1C1F22" stroke-width="2.5"/>`;
+    else s += `<circle cx="${x + 14}" cy="30" r="11" fill="#F4F1EA" stroke="#1C1F22" stroke-width="2.5"/>`;
+    for (let k = 1; k <= 7; k++) s += `<line x1="${x + 40 + k * 44}" y1="24" x2="${x + 40 + k * 44}" y2="36" stroke="#D6D0C4" stroke-width="2"/>`;
+  }
+  s += `</svg>`;
+  mount('road', s);
+})();
+
+// ---------- screenshots (injected by build.mjs via window.__SHOTS) ----------
+(function () {
+  const shots = window.__SHOTS || {};
+  const labels = { home: 'Home screen', result: 'Result screen', demo: 'Demo screen', live: 'Live view' };
+  document.querySelectorAll('img[data-shot]').forEach(img => {
+    const key = img.dataset.shot, list = shots[key] || [], i = +img.dataset.i || 0;
+    const src = list[i] || list[0];
+    if (src) { img.src = src; return; }
+    const ph = document.createElement('div'); ph.className = 'ph';
+    ph.innerHTML = '<i class="w6"></i><i class="big"></i><i class="mid"></i><i></i><i class="w6"></i><span>Screenshot pending<br>' + (labels[key] || key) + '</span>';
+    img.replaceWith(ph);
+  });
+})();
+</script>
+</body>
+</html>

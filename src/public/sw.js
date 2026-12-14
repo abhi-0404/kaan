@@ -2,7 +2,7 @@
 // - page navigations: network first, cached shell only when offline
 // - /assets/* (content-hashed, immutable): cache first
 // - everything else (including /api): straight to the network
-const CACHE = 'kaan-v3';
+const CACHE = 'kaan-v4';
 const SHELL = ['/', '/manifest.webmanifest', '/icon.svg'];
 
 // Precache the shell and every built asset it links (JS, CSS); the worker chunk is cached on first use.

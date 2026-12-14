@@ -1,0 +1,343 @@
+{
+  "project": "Kaan",
+  "target_url": "https://kaan-nine.vercel.app",
+  "total_duration": 138.5,
+  "voice": "en-IN-NeerjaNeural",
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "type": "card",
+      "title": "Hook",
+      "duration": 10.6,
+      "narration": "A pump fails. The shop loses days of work. A sensor to warn you costs ten thousand rupees or more, for each machine.",
+      "headline": "A pump fails. Days lost.",
+      "subline": "Sensors cost Rs 10,000+ per machine",
+      "visual_notes": "Dark warm background. A pump icon with a pulsing red dot appears and a clock or calendar ticks forward a few days. Then a price tag Rs 10,000+ stamps onto the pump. Slow push-in.",
+      "sfx_cues": [
+        {
+          "offset": 0.0,
+          "type": "intro",
+          "note": "soft opening swell"
+        },
+        {
+          "offset": 0.4,
+          "type": "thud",
+          "note": "pump stops"
+        },
+        {
+          "offset": 4.71,
+          "type": "tick",
+          "note": "price tag lands"
+        }
+      ]
+    },
+    {
+      "id": "s02_insight",
+      "type": "card",
+      "title": "Insight",
+      "duration": 7.3,
+      "narration": "A good mechanic listens first. And every machine already has a phone beside it.",
+      "headline": "Every machine has a phone",
+      "subline": "Mechanics listen. Your phone can too.",
+      "visual_notes": "Sound-wave line draws across the card. An ear icon on the left, then a phone icon appears beside a motor on the right and the wave flows from motor to phone.",
+      "sfx_cues": [
+        {
+          "offset": 0.0,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "offset": 2.91,
+          "type": "tick",
+          "note": "phone appears"
+        }
+      ]
+    },
+    {
+      "id": "s03_product",
+      "type": "card",
+      "title": "Product in 3 steps",
+      "duration": 14.5,
+      "narration": "Kaan turns that phone into a health check. One, record the machine while it is healthy. Two, check it any time, in ten seconds. Three, get a plain answer in your language.",
+      "headline": "Record. Check. Understand.",
+      "subline": "Three steps. No sensor.",
+      "visual_notes": "Kaan wordmark top-left. Three numbered rows slide in one by one, each with a simple icon (microphone, stopwatch, speech bubble), synced to the narration sentences.",
+      "sfx_cues": [
+        {
+          "offset": 0.0,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "offset": 3.4,
+          "type": "pop",
+          "note": "step 1"
+        },
+        {
+          "offset": 6.83,
+          "type": "pop",
+          "note": "step 2"
+        },
+        {
+          "offset": 10.33,
+          "type": "pop",
+          "note": "step 3"
+        }
+      ]
+    },
+    {
+      "id": "s04_app_enrol_healthy",
+      "type": "app",
+      "title": "App: sample fan, enrol, healthy check",
+      "duration": 15.8,
+      "narration": "This demo uses a synthetic sample fan. Checked against its own fingerprint, it is healthy.",
+      "headline": "Try it: a sample fan",
+      "subline": "Synthetic sample, no microphone",
+      "visual_notes": "Screen recording of https://kaan-nine.vercel.app/?autodemo=1 in a phone-sized frame. Show Home, tap 'Try with a sample fan (synthetic)', fingerprint saved, then a Healthy check ending on the green Healthy result. Keep a small lower-third label: 'Synthetic sample fan, not a real recording'.",
+      "sfx_cues": [
+        {
+          "offset": 0.0,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "offset": 1.6,
+          "type": "click",
+          "note": "Tap 'Try with a sample fan (synthetic)'"
+        },
+        {
+          "offset": 4.5,
+          "type": "tick",
+          "note": "Healthy fingerprint saved"
+        },
+        {
+          "offset": 6.8,
+          "type": "click",
+          "note": "Tap Healthy check; recording progress runs (cut or speed up to fit)"
+        },
+        {
+          "offset": 10.3,
+          "type": "chime_healthy",
+          "note": "Green 'Healthy' verdict appears"
+        }
+      ]
+    },
+    {
+      "id": "s05_app_wobble_live",
+      "type": "app",
+      "title": "App: wobble check, Check now, live view",
+      "duration": 16.2,
+      "narration": "Now the same fan, with a wobble added. Check now. In live view, the bands that changed turn red.",
+      "headline": "Add a wobble",
+      "subline": "Check now: likely imbalance",
+      "visual_notes": "Screen recording continues. Tap the imbalance/wobble check, short progress, then the red 'Check now' verdict with 'Likely imbalance'. Then open Live view: healthy fingerprint and live sound overlaid, the changed bands turn red, score chip rises, wobble note appears.",
+      "sfx_cues": [
+        {
+          "offset": 3.3,
+          "type": "click",
+          "note": "Tap the wobble (imbalance) check"
+        },
+        {
+          "offset": 8.0,
+          "type": "alert_check",
+          "note": "Red 'Check now' verdict, 'Likely imbalance' appears"
+        },
+        {
+          "offset": 8.0,
+          "type": "riser",
+          "note": "riser builds into Check now"
+        },
+        {
+          "offset": 11.0,
+          "type": "click",
+          "note": "Tap Live view"
+        },
+        {
+          "offset": 12.4,
+          "type": "blip",
+          "note": "band 1 turns red"
+        },
+        {
+          "offset": 12.7,
+          "type": "blip",
+          "note": "band 2 turns red"
+        },
+        {
+          "offset": 13.0,
+          "type": "blip",
+          "note": "band 3 turns red"
+        },
+        {
+          "offset": 13.3,
+          "type": "blip",
+          "note": "band 4 turns red"
+        }
+      ]
+    },
+    {
+      "id": "s06_app_verdict",
+      "type": "app",
+      "title": "App: verdict in the mechanic's language",
+      "duration": 15.8,
+      "narration": "The answer comes in English, Hindi or Odia. संभवतः असंतुलन। मशीन बंद करें, पंखुड़ियाँ साफ़ करें, बोल्ट कसें।",
+      "headline": "Answer in your language",
+      "subline": "English, Hindi and Odia",
+      "visual_notes": "Screen recording. Back on the Check now result, show the explanation card. While the spoken line plays the Hindi explanation is on screen. When it ends, tap the language switch to Odia (ଓଡ଼ିଆ) and hold on the Odia explanation text.",
+      "sfx_cues": [
+        {
+          "offset": 3.97,
+          "type": "click",
+          "note": "Switch to Hindi (language chip), Hindi explanation on screen while the voice speaks"
+        },
+        {
+          "offset": 12.52,
+          "type": "click",
+          "note": "Switch to Odia, hold on the Odia explanation until the end"
+        }
+      ]
+    },
+    {
+      "id": "s07_how",
+      "type": "card",
+      "title": "How it works",
+      "duration": 17.7,
+      "narration": "On the phone, an F F T splits the sound into bands. Each machine gets its own noise floor, so a louder room is not a fault. A modulation check catches the wobble. The audio never leaves the phone, and AI only rewords the answer.",
+      "headline": "Audio stays on the phone",
+      "subline": "On-device analysis, own noise floor",
+      "visual_notes": "Simple pipeline diagram builds left to right: phone mic, FFT bands, noise-floor comparison, verdict. A padlock sits on the phone. A small 'AI: rewords only' tag attaches to the last box. Items light up in sync with the narration.",
+      "sfx_cues": [
+        {
+          "offset": 0.0,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "offset": 0.4,
+          "type": "tick",
+          "note": "item 1"
+        },
+        {
+          "offset": 4.36,
+          "type": "tick",
+          "note": "item 2"
+        },
+        {
+          "offset": 9.25,
+          "type": "tick",
+          "note": "item 3"
+        },
+        {
+          "offset": 12.13,
+          "type": "pop",
+          "note": "item 4 (padlock)"
+        }
+      ]
+    },
+    {
+      "id": "s08_honest",
+      "type": "card",
+      "title": "Honest engineering",
+      "duration": 13.6,
+      "narration": "We kept it honest. Sixty unit tests pass, and Python checks the same maths. On a hard public factory-noise benchmark, Kaan is close to chance, and we say so.",
+      "headline": "Tested. Honest about limits.",
+      "subline": "60 tests, Python parity",
+      "visual_notes": "Big '60' counter counts up with a green tick, next to a small Python logo-free badge reading 'Python parity'. Then an honest note card: 'DCASE 2020 fan data: close to chance. Reported, not hidden.' Calm, no confetti.",
+      "sfx_cues": [
+        {
+          "offset": 0.0,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "offset": 2.36,
+          "type": "pop",
+          "note": "60 tests"
+        },
+        {
+          "offset": 4.96,
+          "type": "tick",
+          "note": "parity"
+        },
+        {
+          "offset": 6.94,
+          "type": "tick",
+          "note": "honest note"
+        }
+      ]
+    },
+    {
+      "id": "s09_pays",
+      "type": "card",
+      "title": "Who pays",
+      "duration": 16.2,
+      "narration": "Who pays? Pump dealers and motor rewinding shops, who sell upkeep to small workshops. The first machine is free, then forty-nine to ninety-nine rupees a month per machine. Serving costs almost nothing.",
+      "headline": "Dealers pay, per machine",
+      "subline": "Rs 49-99 per machine per month",
+      "visual_notes": "Two buyer chips (dealer, rewinding shop) with an arrow to a row of small machine icons. A price badge 'Rs 49-99 / machine / month' with '1 machine free' beside it. Last line: 'Near-zero serving cost'.",
+      "sfx_cues": [
+        {
+          "offset": 0.0,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "offset": 1.92,
+          "type": "tick",
+          "note": "dealers"
+        },
+        {
+          "offset": 3.52,
+          "type": "tick",
+          "note": "rewinding shops"
+        },
+        {
+          "offset": 7.25,
+          "type": "pop",
+          "note": "free"
+        },
+        {
+          "offset": 8.65,
+          "type": "pop",
+          "note": "price"
+        },
+        {
+          "offset": 12.59,
+          "type": "tick",
+          "note": "cost"
+        }
+      ]
+    },
+    {
+      "id": "s10_close",
+      "type": "card",
+      "title": "Close",
+      "duration": 10.8,
+      "narration": "Kaan. Hear trouble before it stops the shop. Try it in thirty seconds at kaan-nine dot vercel dot app.",
+      "headline": "Try it in 30 seconds",
+      "subline": "kaan-nine.vercel.app",
+      "visual_notes": "Kaan wordmark centred with a slow wave behind it. The URL kaan-nine.vercel.app large and legible, plus a QR-free clean layout. Optional small line: 'github.com/abhi-0404/kaan'. Hold the URL on screen for the last 4 seconds, gentle fade to black over the final 1.2 s.",
+      "sfx_cues": [
+        {
+          "offset": 0.0,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "offset": 0.4,
+          "type": "lift",
+          "note": "music lift, shimmer"
+        },
+        {
+          "offset": 4.54,
+          "type": "pop",
+          "note": "URL appears"
+        },
+        {
+          "offset": 8.9,
+          "type": "chime_close",
+          "note": "final resolving chime"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kaan video cards</title>
+<link rel="stylesheet" href="kaan.css">
+</head>
+<body>
+<div id="root" class="slide">
+  <div id="stage"></div>
+  <div id="chrome"></div>
+  <div id="wipe"></div>
+</div>
+<script src="engine.js"></script>
+<script src="chrome.js"></script>
+<script src="scenes.js"></script>
+<script>
+(async function () {
+  const q = new URLSearchParams(location.search);
+  const id = q.get('scene') || 's01_hook';
+  const TL = window.__TL || window.TL_DEFAULT;
+  const sc = TL.scenes.find((s) => s.id === id);
+  const idx = TL.scenes.indexOf(sc);
+  const ctx = KC.makeCtx(TL, sc, idx);
+  document.getElementById('root').classList.toggle('dark', !!window.SCENES[id].dark);
+  await document.fonts.ready;
+  window.SCENES[id].build(ctx, document.getElementById('stage'));
+  KC.chrome(ctx, window.SCENES[id]);
+  KC.wipes(ctx);
+  window.seek(0);
+  window.__ready = true;
+})();
+</script>
+</body></html>

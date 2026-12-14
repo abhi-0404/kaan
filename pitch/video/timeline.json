@@ -1,0 +1,971 @@
+{
+  "project": "Kaan demo video, HackOdisha 6.0",
+  "contract": "All times are absolute seconds in the final mix (audio/mix.wav, 48 kHz stereo). The video must be exactly total_duration long. Scene start/end, on-screen item reveals and app events are the targets for the visuals.",
+  "sample_rate": 48000,
+  "total_duration": 138.5,
+  "voice": "en-IN-NeerjaNeural",
+  "spoken_verdict_voice": "hi-IN-SwaraNeural",
+  "notes": [
+    "The demo uses a synthetic sample fan, stated in the narration of s04 and in the lower-third label.",
+    "No Odia (or-IN) neural voice exists in edge-tts, so the one spoken verdict line is Hindi (hi-IN-SwaraNeural) using the Hindi text from src/src/lib/diagnose.ts. The Odia text is shown on screen after it.",
+    "Record the app screen silently: the spoken verdict is this pre-rendered voice-over, so mute or do not capture the app's own browser speech.",
+    "app scenes: the recorder may cut or speed up waiting time (10 s checks, 8 s live window) so that each listed event lands at its time."
+  ],
+  "app_block": {
+    "start": 32.4,
+    "end": 80.2,
+    "duration": 47.8
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "type": "card",
+      "title": "Hook",
+      "start": 0.0,
+      "end": 10.6,
+      "duration": 10.6,
+      "narration": {
+        "text": "A pump fails. The shop loses days of work. A sensor to warn you costs ten thousand rupees or more, for each machine.",
+        "file": "audio/vo/s01_hook.mp3",
+        "voice": "en-IN-NeerjaNeural",
+        "start": 0.3,
+        "end": 9.78,
+        "start_in_scene": 0.3,
+        "end_in_scene": 9.78,
+        "sentences": [
+          {
+            "text": "A pump fails.",
+            "start": 0.4,
+            "end": 2.24
+          },
+          {
+            "text": "The shop loses days of work.",
+            "start": 2.19,
+            "end": 4.71
+          },
+          {
+            "text": "A sensor to warn you costs ten thousand rupees or more, for each machine.",
+            "start": 4.71,
+            "end": 9.78
+          }
+        ],
+        "lines": [
+          {
+            "key": "main",
+            "file": "audio/vo/s01_hook.mp3",
+            "text": "A pump fails. The shop loses days of work. A sensor to warn you costs ten thousand rupees or more, for each machine.",
+            "start": 0.3,
+            "end": 9.78,
+            "voice": "en-IN-NeerjaNeural"
+          }
+        ]
+      },
+      "on_screen": {
+        "headline": "A pump fails. Days lost.",
+        "subline": "Sensors cost Rs 10,000+ per machine",
+        "items": [
+          {
+            "text": "Pump stops: days of work lost",
+            "reveal": 0.4,
+            "reveal_in_scene": 0.4
+          },
+          {
+            "text": "Sensor: Rs 10,000+ per machine",
+            "reveal": 4.71,
+            "reveal_in_scene": 4.71
+          }
+        ],
+        "label": null
+      },
+      "sfx": [
+        {
+          "time": 0.0,
+          "type": "intro",
+          "note": "soft opening swell"
+        },
+        {
+          "time": 0.4,
+          "type": "thud",
+          "note": "pump stops"
+        },
+        {
+          "time": 4.71,
+          "type": "tick",
+          "note": "price tag lands"
+        }
+      ]
+    },
+    {
+      "id": "s02_insight",
+      "type": "card",
+      "title": "Insight",
+      "start": 10.6,
+      "end": 17.9,
+      "duration": 7.3,
+      "narration": {
+        "text": "A good mechanic listens first. And every machine already has a phone beside it.",
+        "file": "audio/vo/s02_insight.mp3",
+        "voice": "en-IN-NeerjaNeural",
+        "start": 10.9,
+        "end": 17.07,
+        "start_in_scene": 0.3,
+        "end_in_scene": 6.47,
+        "sentences": [
+          {
+            "text": "A good mechanic listens first.",
+            "start": 11.0,
+            "end": 13.56
+          },
+          {
+            "text": "And every machine already has a phone beside it.",
+            "start": 13.51,
+            "end": 17.05
+          }
+        ],
+        "lines": [
+          {
+            "key": "main",
+            "file": "audio/vo/s02_insight.mp3",
+            "text": "A good mechanic listens first. And every machine already has a phone beside it.",
+            "start": 10.9,
+            "end": 17.07,
+            "voice": "en-IN-NeerjaNeural"
+          }
+        ]
+      },
+      "on_screen": {
+        "headline": "Every machine has a phone",
+        "subline": "Mechanics listen. Your phone can too.",
+        "items": [
+          {
+            "text": "Mechanics listen first",
+            "reveal": 11.0,
+            "reveal_in_scene": 0.4
+          },
+          {
+            "text": "A phone beside every machine",
+            "reveal": 13.51,
+            "reveal_in_scene": 2.91
+          }
+        ],
+        "label": null
+      },
+      "sfx": [
+        {
+          "time": 10.6,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "time": 13.51,
+          "type": "tick",
+          "note": "phone appears"
+        }
+      ]
+    },
+    {
+      "id": "s03_product",
+      "type": "card",
+      "title": "Product in 3 steps",
+      "start": 17.9,
+      "end": 32.4,
+      "duration": 14.5,
+      "narration": {
+        "text": "Kaan turns that phone into a health check. One, record the machine while it is healthy. Two, check it any time, in ten seconds. Three, get a plain answer in your language.",
+        "file": "audio/vo/s03_product.mp3",
+        "voice": "en-IN-NeerjaNeural",
+        "start": 18.2,
+        "end": 31.59,
+        "start_in_scene": 0.3,
+        "end_in_scene": 13.69,
+        "sentences": [
+          {
+            "text": "Kaan turns that phone into a health check.",
+            "start": 18.3,
+            "end": 21.35
+          },
+          {
+            "text": "One, record the machine while it is healthy.",
+            "start": 21.3,
+            "end": 24.73
+          },
+          {
+            "text": "Two, check it any time, in ten seconds.",
+            "start": 24.73,
+            "end": 28.23
+          },
+          {
+            "text": "Three, get a plain answer in your language.",
+            "start": 28.23,
+            "end": 31.58
+          }
+        ],
+        "lines": [
+          {
+            "key": "main",
+            "file": "audio/vo/s03_product.mp3",
+            "text": "Kaan turns that phone into a health check. One, record the machine while it is healthy. Two, check it any time, in ten seconds. Three, get a plain answer in your language.",
+            "start": 18.2,
+            "end": 31.59,
+            "voice": "en-IN-NeerjaNeural"
+          }
+        ]
+      },
+      "on_screen": {
+        "headline": "Record. Check. Understand.",
+        "subline": "Three steps. No sensor.",
+        "items": [
+          {
+            "text": "1  Record it once, while healthy",
+            "reveal": 21.3,
+            "reveal_in_scene": 3.4
+          },
+          {
+            "text": "2  Check any time, 10 seconds",
+            "reveal": 24.73,
+            "reveal_in_scene": 6.83
+          },
+          {
+            "text": "3  Plain answer: English, Hindi, Odia",
+            "reveal": 28.23,
+            "reveal_in_scene": 10.33
+          }
+        ],
+        "label": null
+      },
+      "sfx": [
+        {
+          "time": 17.9,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "time": 21.3,
+          "type": "pop",
+          "note": "step 1"
+        },
+        {
+          "time": 24.73,
+          "type": "pop",
+          "note": "step 2"
+        },
+        {
+          "time": 28.23,
+          "type": "pop",
+          "note": "step 3"
+        }
+      ]
+    },
+    {
+      "id": "s04_app_enrol_healthy",
+      "type": "app",
+      "title": "App: sample fan, enrol, healthy check",
+      "start": 32.4,
+      "end": 48.2,
+      "duration": 15.8,
+      "narration": {
+        "text": "This demo uses a synthetic sample fan. Checked against its own fingerprint, it is healthy.",
+        "lines": [
+          {
+            "key": "a",
+            "file": "audio/vo/s04a.mp3",
+            "text": "This demo uses a synthetic sample fan.",
+            "voice": "en-IN-NeerjaNeural",
+            "start": 33.0,
+            "end": 36.6,
+            "start_in_scene": 0.6,
+            "end_in_scene": 4.2,
+            "note": null
+          },
+          {
+            "key": "b",
+            "file": "audio/vo/s04b.mp3",
+            "text": "Checked against its own fingerprint, it is healthy.",
+            "voice": "en-IN-NeerjaNeural",
+            "start": 43.0,
+            "end": 46.67,
+            "start_in_scene": 10.6,
+            "end_in_scene": 14.27,
+            "note": null
+          }
+        ],
+        "start": 33.0,
+        "end": 46.67
+      },
+      "on_screen": {
+        "headline": "Try it: a sample fan",
+        "subline": "Synthetic sample, no microphone",
+        "items": [],
+        "label": "Synthetic sample fan (not a real recording)"
+      },
+      "sfx": [
+        {
+          "time": 32.4,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "time": 34.0,
+          "type": "click",
+          "note": "Tap 'Try with a sample fan (synthetic)'"
+        },
+        {
+          "time": 36.9,
+          "type": "tick",
+          "note": "Healthy fingerprint saved"
+        },
+        {
+          "time": 39.2,
+          "type": "click",
+          "note": "Tap Healthy check; recording progress runs (cut or speed up to fit)"
+        },
+        {
+          "time": 42.7,
+          "type": "chime_healthy",
+          "note": "Green 'Healthy' verdict appears"
+        }
+      ],
+      "app": {
+        "url": "https://kaan-nine.vercel.app/?autodemo=1",
+        "viewport": "portrait phone, e.g. 412x915 or 390x844",
+        "events": [
+          {
+            "t_in_scene": 0.0,
+            "time": 32.4,
+            "action": "App home visible"
+          },
+          {
+            "t_in_scene": 1.6,
+            "time": 34.0,
+            "action": "Tap 'Try with a sample fan (synthetic)'",
+            "sfx": "click"
+          },
+          {
+            "t_in_scene": 4.5,
+            "time": 36.9,
+            "action": "Healthy fingerprint saved",
+            "sfx": "tick"
+          },
+          {
+            "t_in_scene": 6.8,
+            "time": 39.2,
+            "action": "Tap Healthy check; recording progress runs (cut or speed up to fit)",
+            "sfx": "click"
+          },
+          {
+            "t_in_scene": 10.3,
+            "time": 42.7,
+            "action": "Green 'Healthy' verdict appears",
+            "sfx": "chime_healthy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05_app_wobble_live",
+      "type": "app",
+      "title": "App: wobble check, Check now, live view",
+      "start": 48.2,
+      "end": 64.4,
+      "duration": 16.2,
+      "narration": {
+        "text": "Now the same fan, with a wobble added. Check now. In live view, the bands that changed turn red.",
+        "lines": [
+          {
+            "key": "a",
+            "file": "audio/vo/s05a.mp3",
+            "text": "Now the same fan, with a wobble added.",
+            "voice": "en-IN-NeerjaNeural",
+            "start": 48.7,
+            "end": 52.06,
+            "start_in_scene": 0.5,
+            "end_in_scene": 3.86,
+            "note": null
+          },
+          {
+            "key": "b",
+            "file": "audio/vo/s05b.mp3",
+            "text": "Check now.",
+            "voice": "en-IN-NeerjaNeural",
+            "start": 56.7,
+            "end": 58.31,
+            "start_in_scene": 8.5,
+            "end_in_scene": 10.11,
+            "note": null
+          },
+          {
+            "key": "c",
+            "file": "audio/vo/s05c.mp3",
+            "text": "In live view, the bands that changed turn red.",
+            "voice": "en-IN-NeerjaNeural",
+            "start": 60.2,
+            "end": 63.8,
+            "start_in_scene": 12.0,
+            "end_in_scene": 15.6,
+            "note": null
+          }
+        ],
+        "start": 48.7,
+        "end": 63.8
+      },
+      "on_screen": {
+        "headline": "Add a wobble",
+        "subline": "Check now: likely imbalance",
+        "items": [],
+        "label": "Synthetic wobble on the sample fan"
+      },
+      "sfx": [
+        {
+          "time": 51.5,
+          "type": "click",
+          "note": "Tap the wobble (imbalance) check"
+        },
+        {
+          "time": 56.2,
+          "type": "alert_check",
+          "note": "Red 'Check now' verdict, 'Likely imbalance' appears"
+        },
+        {
+          "time": 56.2,
+          "type": "riser",
+          "note": "riser builds into Check now",
+          "dur": 2.6
+        },
+        {
+          "time": 59.2,
+          "type": "click",
+          "note": "Tap Live view"
+        },
+        {
+          "time": 60.6,
+          "type": "blip",
+          "note": "band 1 turns red",
+          "idx": 0
+        },
+        {
+          "time": 60.9,
+          "type": "blip",
+          "note": "band 2 turns red",
+          "idx": 1
+        },
+        {
+          "time": 61.2,
+          "type": "blip",
+          "note": "band 3 turns red",
+          "idx": 2
+        },
+        {
+          "time": 61.5,
+          "type": "blip",
+          "note": "band 4 turns red",
+          "idx": 3
+        }
+      ],
+      "app": {
+        "url": "https://kaan-nine.vercel.app/?autodemo=1",
+        "viewport": "portrait phone, e.g. 412x915 or 390x844",
+        "events": [
+          {
+            "t_in_scene": 3.3,
+            "time": 51.5,
+            "action": "Tap the wobble (imbalance) check",
+            "sfx": "click"
+          },
+          {
+            "t_in_scene": 5.4,
+            "time": 53.6,
+            "action": "Progress running (riser builds)"
+          },
+          {
+            "t_in_scene": 8.0,
+            "time": 56.2,
+            "action": "Red 'Check now' verdict, 'Likely imbalance' appears",
+            "sfx": "alert_check"
+          },
+          {
+            "t_in_scene": 11.0,
+            "time": 59.2,
+            "action": "Tap Live view",
+            "sfx": "click"
+          },
+          {
+            "t_in_scene": 12.4,
+            "time": 60.6,
+            "action": "Bands start turning red, one after another (4 blips to 13.3)",
+            "sfx": "blip"
+          },
+          {
+            "t_in_scene": 13.5,
+            "time": 61.7,
+            "action": "Score chip and 'wobble at X Hz' note visible, hold to the end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06_app_verdict",
+      "type": "app",
+      "title": "App: verdict in the mechanic's language",
+      "start": 64.4,
+      "end": 80.2,
+      "duration": 15.8,
+      "narration": {
+        "text": "The answer comes in English, Hindi or Odia. संभवतः असंतुलन। मशीन बंद करें, पंखुड़ियाँ साफ़ करें, बोल्ट कसें।",
+        "lines": [
+          {
+            "key": "a",
+            "file": "audio/vo/s06a.mp3",
+            "text": "The answer comes in English, Hindi or Odia.",
+            "voice": "en-IN-NeerjaNeural",
+            "start": 64.8,
+            "end": 68.57,
+            "start_in_scene": 0.4,
+            "end_in_scene": 4.17,
+            "note": null
+          },
+          {
+            "key": "v",
+            "file": "audio/vo/s06v.mp3",
+            "text": "संभवतः असंतुलन। मशीन बंद करें, पंखुड़ियाँ साफ़ करें, बोल्ट कसें।",
+            "voice": "hi-IN-SwaraNeural",
+            "start": 69.07,
+            "end": 76.32,
+            "start_in_scene": 4.67,
+            "end_in_scene": 11.92,
+            "note": "Spoken verdict (Hindi, see notes: no Odia neural voice exists in edge-tts). Pre-rendered voice-over; do not capture the app speech."
+          }
+        ],
+        "start": 64.8,
+        "end": 76.32
+      },
+      "on_screen": {
+        "headline": "Answer in your language",
+        "subline": "English, Hindi and Odia",
+        "items": [],
+        "label": "Verdict read aloud in Hindi; Odia text shown"
+      },
+      "sfx": [
+        {
+          "time": 68.37,
+          "type": "click",
+          "note": "Switch to Hindi (language chip), Hindi explanation on screen while the voice speaks"
+        },
+        {
+          "time": 76.92,
+          "type": "click",
+          "note": "Switch to Odia, hold on the Odia explanation until the end"
+        }
+      ],
+      "app": {
+        "url": "https://kaan-nine.vercel.app/?autodemo=1",
+        "viewport": "portrait phone, e.g. 412x915 or 390x844",
+        "events": [
+          {
+            "t_in_scene": 0.0,
+            "time": 64.4,
+            "action": "Result card with explanation visible"
+          },
+          {
+            "t_in_scene": 3.97,
+            "time": 68.37,
+            "action": "Switch to Hindi (language chip), Hindi explanation on screen while the voice speaks",
+            "sfx": "click"
+          },
+          {
+            "t_in_scene": 12.52,
+            "time": 76.92,
+            "action": "Switch to Odia, hold on the Odia explanation until the end",
+            "sfx": "click"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07_how",
+      "type": "card",
+      "title": "How it works",
+      "start": 80.2,
+      "end": 97.9,
+      "duration": 17.7,
+      "narration": {
+        "text": "On the phone, an F F T splits the sound into bands. Each machine gets its own noise floor, so a louder room is not a fault. A modulation check catches the wobble. The audio never leaves the phone, and AI only rewords the answer.",
+        "file": "audio/vo/s07_how.mp3",
+        "voice": "en-IN-NeerjaNeural",
+        "start": 80.5,
+        "end": 97.06,
+        "start_in_scene": 0.3,
+        "end_in_scene": 16.86,
+        "sentences": [
+          {
+            "text": "On the phone, an F F T splits the sound into bands.",
+            "start": 80.6,
+            "end": 84.61
+          },
+          {
+            "text": "Each machine gets its own noise floor, so a louder room is not a fault.",
+            "start": 84.56,
+            "end": 89.45
+          },
+          {
+            "text": "A modulation check catches the wobble.",
+            "start": 89.45,
+            "end": 92.33
+          },
+          {
+            "text": "The audio never leaves the phone, and AI only rewords the answer.",
+            "start": 92.33,
+            "end": 97.06
+          }
+        ],
+        "lines": [
+          {
+            "key": "main",
+            "file": "audio/vo/s07_how.mp3",
+            "text": "On the phone, an F F T splits the sound into bands. Each machine gets its own noise floor, so a louder room is not a fault. A modulation check catches the wobble. The audio never leaves the phone, and AI only rewords the answer.",
+            "start": 80.5,
+            "end": 97.06,
+            "voice": "en-IN-NeerjaNeural"
+          }
+        ]
+      },
+      "on_screen": {
+        "headline": "Audio stays on the phone",
+        "subline": "On-device analysis, own noise floor",
+        "items": [
+          {
+            "text": "On-device FFT, 64 bands",
+            "reveal": 80.6,
+            "reveal_in_scene": 0.4
+          },
+          {
+            "text": "Per-machine noise floor",
+            "reveal": 84.56,
+            "reveal_in_scene": 4.36
+          },
+          {
+            "text": "Modulation check for wobble",
+            "reveal": 89.45,
+            "reveal_in_scene": 9.25
+          },
+          {
+            "text": "Audio never leaves the phone. AI only rewords.",
+            "reveal": 92.33,
+            "reveal_in_scene": 12.13
+          }
+        ],
+        "label": null
+      },
+      "sfx": [
+        {
+          "time": 80.2,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "time": 80.6,
+          "type": "tick",
+          "note": "item 1"
+        },
+        {
+          "time": 84.56,
+          "type": "tick",
+          "note": "item 2"
+        },
+        {
+          "time": 89.45,
+          "type": "tick",
+          "note": "item 3"
+        },
+        {
+          "time": 92.33,
+          "type": "pop",
+          "note": "item 4 (padlock)"
+        }
+      ]
+    },
+    {
+      "id": "s08_honest",
+      "type": "card",
+      "title": "Honest engineering",
+      "start": 97.9,
+      "end": 111.5,
+      "duration": 13.6,
+      "narration": {
+        "text": "We kept it honest. Fifty-nine unit tests pass, and Python checks the same maths. On a hard public factory-noise benchmark, Kaan is close to chance, and we say so.",
+        "file": "audio/vo/s08_honest.mp3",
+        "voice": "en-IN-NeerjaNeural",
+        "start": 98.2,
+        "end": 110.63,
+        "start_in_scene": 0.3,
+        "end_in_scene": 12.73,
+        "sentences": [
+          {
+            "text": "We kept it honest.",
+            "start": 98.3,
+            "end": 100.31
+          },
+          {
+            "text": "Fifty-nine unit tests pass, and Python checks the same maths.",
+            "start": 100.26,
+            "end": 104.84
+          },
+          {
+            "text": "On a hard public factory-noise benchmark, Kaan is close to chance, and we say so.",
+            "start": 104.84,
+            "end": 110.61
+          }
+        ],
+        "lines": [
+          {
+            "key": "main",
+            "file": "audio/vo/s08_honest.mp3",
+            "text": "We kept it honest. Fifty-nine unit tests pass, and Python checks the same maths. On a hard public factory-noise benchmark, Kaan is close to chance, and we say so.",
+            "start": 98.2,
+            "end": 110.63,
+            "voice": "en-IN-NeerjaNeural"
+          }
+        ]
+      },
+      "on_screen": {
+        "headline": "Tested. Honest about limits.",
+        "subline": "59 tests, Python parity",
+        "items": [
+          {
+            "text": "59 unit tests pass",
+            "reveal": 100.26,
+            "reveal_in_scene": 2.36
+          },
+          {
+            "text": "Python reference: parity tests",
+            "reveal": 102.86,
+            "reveal_in_scene": 4.96
+          },
+          {
+            "text": "DCASE 2020 factory noise: near chance, shown openly",
+            "reveal": 104.84,
+            "reveal_in_scene": 6.94
+          }
+        ],
+        "label": null
+      },
+      "sfx": [
+        {
+          "time": 97.9,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "time": 100.26,
+          "type": "pop",
+          "note": "59 tests"
+        },
+        {
+          "time": 102.86,
+          "type": "tick",
+          "note": "parity"
+        },
+        {
+          "time": 104.84,
+          "type": "tick",
+          "note": "honest note"
+        }
+      ]
+    },
+    {
+      "id": "s09_pays",
+      "type": "card",
+      "title": "Who pays",
+      "start": 111.5,
+      "end": 127.7,
+      "duration": 16.2,
+      "narration": {
+        "text": "Who pays? Pump dealers and motor rewinding shops, who sell upkeep to small workshops. The first machine is free, then forty-nine to ninety-nine rupees a month per machine. Serving costs almost nothing.",
+        "file": "audio/vo/s09_pays.mp3",
+        "voice": "en-IN-NeerjaNeural",
+        "start": 111.8,
+        "end": 126.87,
+        "start_in_scene": 0.3,
+        "end_in_scene": 15.37,
+        "sentences": [
+          {
+            "text": "Who pays?",
+            "start": 111.9,
+            "end": 113.47
+          },
+          {
+            "text": "Pump dealers and motor rewinding shops, who sell upkeep to small workshops.",
+            "start": 113.42,
+            "end": 118.75
+          },
+          {
+            "text": "The first machine is free, then forty-nine to ninety-nine rupees a month per machine.",
+            "start": 118.75,
+            "end": 124.09
+          },
+          {
+            "text": "Serving costs almost nothing.",
+            "start": 124.09,
+            "end": 126.86
+          }
+        ],
+        "lines": [
+          {
+            "key": "main",
+            "file": "audio/vo/s09_pays.mp3",
+            "text": "Who pays? Pump dealers and motor rewinding shops, who sell upkeep to small workshops. The first machine is free, then forty-nine to ninety-nine rupees a month per machine. Serving costs almost nothing.",
+            "start": 111.8,
+            "end": 126.87,
+            "voice": "en-IN-NeerjaNeural"
+          }
+        ]
+      },
+      "on_screen": {
+        "headline": "Dealers pay, per machine",
+        "subline": "Rs 49-99 per machine per month",
+        "items": [
+          {
+            "text": "Pump and motor dealers",
+            "reveal": 113.42,
+            "reveal_in_scene": 1.92
+          },
+          {
+            "text": "Motor rewinding shops",
+            "reveal": 115.02,
+            "reveal_in_scene": 3.52
+          },
+          {
+            "text": "1 machine free",
+            "reveal": 118.75,
+            "reveal_in_scene": 7.25
+          },
+          {
+            "text": "Rs 49-99 per machine per month",
+            "reveal": 120.15,
+            "reveal_in_scene": 8.65
+          },
+          {
+            "text": "Near-zero cost to serve: runs on the phone",
+            "reveal": 124.09,
+            "reveal_in_scene": 12.59
+          }
+        ],
+        "label": null
+      },
+      "sfx": [
+        {
+          "time": 111.5,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "time": 113.42,
+          "type": "tick",
+          "note": "dealers"
+        },
+        {
+          "time": 115.02,
+          "type": "tick",
+          "note": "rewinding shops"
+        },
+        {
+          "time": 118.75,
+          "type": "pop",
+          "note": "free"
+        },
+        {
+          "time": 120.15,
+          "type": "pop",
+          "note": "price"
+        },
+        {
+          "time": 124.09,
+          "type": "tick",
+          "note": "cost"
+        }
+      ]
+    },
+    {
+      "id": "s10_close",
+      "type": "card",
+      "title": "Close",
+      "start": 127.7,
+      "end": 138.5,
+      "duration": 10.8,
+      "narration": {
+        "text": "Kaan. Hear trouble before it stops the shop. Try it in thirty seconds at kaan-nine dot vercel dot app.",
+        "file": "audio/vo/s10_close.mp3",
+        "voice": "en-IN-NeerjaNeural",
+        "start": 128.0,
+        "end": 136.28,
+        "start_in_scene": 0.3,
+        "end_in_scene": 8.58,
+        "sentences": [
+          {
+            "text": "Kaan.",
+            "start": 128.1,
+            "end": 129.34
+          },
+          {
+            "text": "Hear trouble before it stops the shop.",
+            "start": 129.29,
+            "end": 132.24
+          },
+          {
+            "text": "Try it in thirty seconds at kaan-nine dot vercel dot app.",
+            "start": 132.24,
+            "end": 136.27
+          }
+        ],
+        "lines": [
+          {
+            "key": "main",
+            "file": "audio/vo/s10_close.mp3",
+            "text": "Kaan. Hear trouble before it stops the shop. Try it in thirty seconds at kaan-nine dot vercel dot app.",
+            "start": 128.0,
+            "end": 136.28,
+            "voice": "en-IN-NeerjaNeural"
+          }
+        ]
+      },
+      "on_screen": {
+        "headline": "Try it in 30 seconds",
+        "subline": "kaan-nine.vercel.app",
+        "items": [
+          {
+            "text": "Hear trouble before it stops the shop",
+            "reveal": 129.29,
+            "reveal_in_scene": 1.59
+          },
+          {
+            "text": "kaan-nine.vercel.app",
+            "reveal": 132.24,
+            "reveal_in_scene": 4.54
+          }
+        ],
+        "label": null
+      },
+      "sfx": [
+        {
+          "time": 127.7,
+          "type": "whoosh",
+          "note": "transition in (sweep peaks at scene start)"
+        },
+        {
+          "time": 128.1,
+          "type": "lift",
+          "note": "music lift, shimmer"
+        },
+        {
+          "time": 132.24,
+          "type": "pop",
+          "note": "URL appears"
+        },
+        {
+          "time": 136.6,
+          "type": "chime_close",
+          "note": "final resolving chime"
+        }
+      ]
+    }
+  ]
+}

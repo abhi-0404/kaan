@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Recorder } from '../lib/audio';
+import { useLang } from '../lib/LangContext';
+import { VERDICT_KEY } from '../lib/verdict';
+import { VerdictIcon } from './Icons';
 import type { Fingerprint } from '../dsp/score';
 import { bandFrames, bandsFromPower, melFilterbank, minSecondsFor, modSpectrum, normaliseLoudness } from '../dsp/features';
 import { fft, hann } from '../dsp/fft';
 import { CHECK_X, FRAME, MOD_ALLOW_DB, MOD_NOTE_DB, MOD_WEIGHT, N_BANDS, WATCH_X } from '../dsp/constants';
 
+/** The read side of Recorder: all the live view needs. The guided demo feeds it a synthetic clip instead of a mic. */
+export interface LiveSource {
+  sampleRate: number;
+  ring: { length: number };
+  ringFilled(): number;
+  latest(n: number): Float32Array;
+}
+
 interface Props {
-  rec: Recorder;
+  rec: LiveSource;
   fp?: Fingerprint;
   /** show the rolling score chip (live monitor mode) */
   showScore?: boolean;
@@ -20,6 +30,7 @@ const MOD_LIVE_SECONDS = 8;
 
 /** Real-time view: the machine's healthy fingerprint against what the mic hears now. */
 export function LiveOverlay({ rec, fp, showScore }: Props) {
+  const { t } = useLang();
   const canvas = useRef<HTMLCanvasElement>(null);
   const [stats, setStats] = useState<LiveStats | null>(null);
 
@@ -86,20 +97,23 @@ export function LiveOverlay({ rec, fp, showScore }: Props) {
   }, [rec, fp]);
 
   const r = stats?.ratio ?? null;
-  const tone = r === null ? '' : r >= CHECK_X ? 'check' : r >= WATCH_X ? 'watch' : 'healthy';
+  const tone = r === null ? null : r >= CHECK_X ? 'check' : r >= WATCH_X ? 'watch' : 'healthy';
   return (
-    <div className="live">
-      <canvas ref={canvas} className="live-canvas" aria-label="Live sound shape compared with the healthy fingerprint" />
-      <div className="live-legend">
-        <span><i className="sw sw-base" /> healthy fingerprint</span>
-        <span><i className="sw sw-now" /> now</span>
-        <span><i className="sw sw-hot" /> changed band</span>
-      </div>
-      {showScore && stats && (
-        <div className={`live-score ${tone}`}>
-          <b>{r!.toFixed(1)}x</b> its normal variation
-          {stats.modDb >= MOD_NOTE_DB && <span className="mod-note">wobble at {stats.modHz.toFixed(1)} Hz, +{Math.round(stats.modDb)} dB</span>}
+    <div className="live" data-testid="live-panel">
+      {showScore && tone && (
+        <div className={`live-score ${tone}`} data-testid="live-score" data-verdict={tone}>
+          <span className="live-word"><VerdictIcon verdict={tone} size={22} />{t(VERDICT_KEY[tone])}</span>
+          <small className="mono">{r!.toFixed(1)}x</small>
         </div>
+      )}
+      <canvas ref={canvas} className="live-canvas" role="img" aria-label={t('live.chart')} />
+      <div className="live-legend">
+        <span><i className="sw sw-base" /> {t('live.fp')}</span>
+        <span><i className="sw sw-now" /> {t('live.now')}</span>
+        <span><i className="sw sw-hot" /> {t('live.hot')}</span>
+      </div>
+      {showScore && stats && stats.modDb >= MOD_NOTE_DB && (
+        <p className="live-wobble mono">{t('live.wobble', { hz: stats.modHz.toFixed(0), db: Math.round(stats.modDb) })}</p>
       )}
     </div>
   );
@@ -121,19 +135,19 @@ function paint(c: HTMLCanvasElement | null, now: Float64Array, fp?: Fingerprint)
   for (let b = 0; b < N_BANDS; b++) {
     let hot = 0;
     if (fp) hot = Math.min(1, Math.max(0, (Math.abs(now[b] - fp.mu[b]) / fp.sigma[b] - 2) / 3));
-    g.fillStyle = hot > 0 ? `rgba(239,68,68,${0.35 + 0.65 * hot})` : 'rgba(56,189,248,0.55)';
+    g.fillStyle = hot > 0 ? `rgba(229,72,77,${0.45 + 0.55 * hot})` : 'rgba(143,163,179,0.62)';
     const top = y(now[b]);
     g.fillRect(b * bw + 1, top, bw - 2, h - top);
   }
   if (fp) {
     // healthy band: mean +/- 2 sigma
-    g.fillStyle = 'rgba(245,158,11,0.18)';
+    g.fillStyle = 'rgba(242,183,5,0.16)';
     g.beginPath();
     for (let b = 0; b < N_BANDS; b++) g.lineTo(b * bw + bw / 2, y(fp.mu[b] + 2 * fp.sigma[b]));
     for (let b = N_BANDS - 1; b >= 0; b--) g.lineTo(b * bw + bw / 2, y(fp.mu[b] - 2 * fp.sigma[b]));
     g.closePath();
     g.fill();
-    g.strokeStyle = '#f59e0b';
+    g.strokeStyle = '#F2B705';
     g.lineWidth = 2 * dpr;
     g.beginPath();
     for (let b = 0; b < N_BANDS; b++) g.lineTo(b * bw + bw / 2, y(fp.mu[b]));
