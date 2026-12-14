@@ -63,3 +63,17 @@ Python: `uv run --offline --no-project --with numpy==2.5.5 python -I tests/proxy
 - URL switches: `?autodemo=1` (guided demo on load), `?lang=en|hi|or`, `?dev=1` (shows the Test kit link).
 - Screenshots: build, `pnpm preview` (4173), then from `pitch/`: `node shots/capture.mjs` (PNGs in `pitch/shots/`).
 - Hindi and Odia UI strings are drafts: a native speaker should proofread `lib/i18n.ts`.
+
+## PAUSED Mon 14 Dec (user asked to stop the video work to free memory for another project)
+Done and LIVE (commit f9acc26, pushed, Vercel auto-deploys from GitHub master):
+- Redesigned app at https://kaan-nine.vercel.app (60/60 tests, build green, Opus review passed).
+- Deck at https://kaan-nine.vercel.app/deck/ (PDF + PPTX + viewer). Source pitch/deck, build: `cd pitch; node deck/build.mjs`, then copy pitch/out/deck/* to src/public/deck/.
+- Organisers (Webwiz, HO6 Team) replied: they will try to include Kaan; PPT link mandatory, demo video optional.
+- Gmail reply DRAFT is saved in the thread "HackOdisha 6.0: request to accept my application and project" (links to /deck/ and /video/). NOT SENT. User authorised sending it after a full cross-check.
+Left, when the user says resume:
+1. Video: audio done (pitch/video/audio/mix.wav, storyboard.json, timeline.json). Change s08 narration to "Sixty unit tests pass" and on-screen 60, regenerate audio with pitch/video/tools/make_audio.py + build_timeline.py. Cards: pitch/video/render-cards.mjs. App scenes: start `pnpm preview --port 4173` in src, then `node video/record-app.mjs` from pitch/. Assemble: `node video/assemble.mjs` -> pitch/out/video/. Copy to src/public/video/, push.
+   The stopped run was in the middle of `record-app.mjs --compose-only --jobs=3` (heavy: 3 ffmpeg at ~780 MB each). Use --jobs=1 to keep memory low.
+2. If the video is not ready in time: remove the video line from the draft and send with the deck only.
+3. Check every link in the draft returns 200, then send the draft.
+
+## RESUMED Mon 14 Dec: video finished (2:18, 1080p) and published at https://kaan-nine.vercel.app/video/ . Rebuild: from pitch/, node video/render-cards.mjs --jobs=1, node video/record-app.mjs --jobs=1 (needs pnpm preview on 4173), node video/assemble.mjs, then copy pitch/out/video/* to src/public/video/.

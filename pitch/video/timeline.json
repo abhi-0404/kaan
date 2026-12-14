@@ -2,7 +2,7 @@
   "project": "Kaan demo video, HackOdisha 6.0",
   "contract": "All times are absolute seconds in the final mix (audio/mix.wav, 48 kHz stereo). The video must be exactly total_duration long. Scene start/end, on-screen item reveals and app events are the targets for the visuals.",
   "sample_rate": 48000,
-  "total_duration": 138.5,
+  "total_duration": 138.3,
   "voice": "en-IN-NeerjaNeural",
   "spoken_verdict_voice": "hi-IN-SwaraNeural",
   "notes": [
@@ -688,16 +688,16 @@
       "type": "card",
       "title": "Honest engineering",
       "start": 97.9,
-      "end": 111.5,
-      "duration": 13.6,
+      "end": 111.3,
+      "duration": 13.4,
       "narration": {
-        "text": "We kept it honest. Fifty-nine unit tests pass, and Python checks the same maths. On a hard public factory-noise benchmark, Kaan is close to chance, and we say so.",
+        "text": "We kept it honest. Sixty unit tests pass, and Python checks the same maths. On a hard public factory-noise benchmark, Kaan is close to chance, and we say so.",
         "file": "audio/vo/s08_honest.mp3",
         "voice": "en-IN-NeerjaNeural",
         "start": 98.2,
-        "end": 110.63,
+        "end": 110.46,
         "start_in_scene": 0.3,
-        "end_in_scene": 12.73,
+        "end_in_scene": 12.56,
         "sentences": [
           {
             "text": "We kept it honest.",
@@ -705,33 +705,33 @@
             "end": 100.31
           },
           {
-            "text": "Fifty-nine unit tests pass, and Python checks the same maths.",
+            "text": "Sixty unit tests pass, and Python checks the same maths.",
             "start": 100.26,
-            "end": 104.84
+            "end": 104.69
           },
           {
             "text": "On a hard public factory-noise benchmark, Kaan is close to chance, and we say so.",
-            "start": 104.84,
-            "end": 110.61
+            "start": 104.69,
+            "end": 110.47
           }
         ],
         "lines": [
           {
             "key": "main",
             "file": "audio/vo/s08_honest.mp3",
-            "text": "We kept it honest. Fifty-nine unit tests pass, and Python checks the same maths. On a hard public factory-noise benchmark, Kaan is close to chance, and we say so.",
+            "text": "We kept it honest. Sixty unit tests pass, and Python checks the same maths. On a hard public factory-noise benchmark, Kaan is close to chance, and we say so.",
             "start": 98.2,
-            "end": 110.63,
+            "end": 110.46,
             "voice": "en-IN-NeerjaNeural"
           }
         ]
       },
       "on_screen": {
         "headline": "Tested. Honest about limits.",
-        "subline": "59 tests, Python parity",
+        "subline": "60 tests, Python parity",
         "items": [
           {
-            "text": "59 unit tests pass",
+            "text": "60 unit tests pass",
             "reveal": 100.26,
             "reveal_in_scene": 2.36
           },
@@ -742,8 +742,8 @@
           },
           {
             "text": "DCASE 2020 factory noise: near chance, shown openly",
-            "reveal": 104.84,
-            "reveal_in_scene": 6.94
+            "reveal": 104.69,
+            "reveal_in_scene": 6.79
           }
         ],
         "label": null
@@ -757,7 +757,7 @@
         {
           "time": 100.26,
           "type": "pop",
-          "note": "59 tests"
+          "note": "60 tests"
         },
         {
           "time": 102.86,
@@ -765,7 +765,7 @@
           "note": "parity"
         },
         {
-          "time": 104.84,
+          "time": 104.69,
           "type": "tick",
           "note": "honest note"
         }
@@ -775,37 +775,37 @@
       "id": "s09_pays",
       "type": "card",
       "title": "Who pays",
-      "start": 111.5,
-      "end": 127.7,
+      "start": 111.3,
+      "end": 127.5,
       "duration": 16.2,
       "narration": {
         "text": "Who pays? Pump dealers and motor rewinding shops, who sell upkeep to small workshops. The first machine is free, then forty-nine to ninety-nine rupees a month per machine. Serving costs almost nothing.",
         "file": "audio/vo/s09_pays.mp3",
         "voice": "en-IN-NeerjaNeural",
-        "start": 111.8,
-        "end": 126.87,
+        "start": 111.6,
+        "end": 126.67,
         "start_in_scene": 0.3,
         "end_in_scene": 15.37,
         "sentences": [
           {
             "text": "Who pays?",
-            "start": 111.9,
-            "end": 113.47
+            "start": 111.7,
+            "end": 113.27
           },
           {
             "text": "Pump dealers and motor rewinding shops, who sell upkeep to small workshops.",
-            "start": 113.42,
-            "end": 118.75
+            "start": 113.22,
+            "end": 118.55
           },
           {
             "text": "The first machine is free, then forty-nine to ninety-nine rupees a month per machine.",
-            "start": 118.75,
-            "end": 124.09
+            "start": 118.55,
+            "end": 123.89
           },
           {
             "text": "Serving costs almost nothing.",
-            "start": 124.09,
-            "end": 126.86
+            "start": 123.89,
+            "end": 126.66
           }
         ],
         "lines": [
@@ -813,8 +813,8 @@
             "key": "main",
             "file": "audio/vo/s09_pays.mp3",
             "text": "Who pays? Pump dealers and motor rewinding shops, who sell upkeep to small workshops. The first machine is free, then forty-nine to ninety-nine rupees a month per machine. Serving costs almost nothing.",
-            "start": 111.8,
-            "end": 126.87,
+            "start": 111.6,
+            "end": 126.67,
             "voice": "en-IN-NeerjaNeural"
           }
         ]
@@ -825,27 +825,27 @@
         "items": [
           {
             "text": "Pump and motor dealers",
-            "reveal": 113.42,
+            "reveal": 113.22,
             "reveal_in_scene": 1.92
           },
           {
             "text": "Motor rewinding shops",
-            "reveal": 115.02,
+            "reveal": 114.82,
             "reveal_in_scene": 3.52
           },
           {
             "text": "1 machine free",
-            "reveal": 118.75,
+            "reveal": 118.55,
             "reveal_in_scene": 7.25
           },
           {
             "text": "Rs 49-99 per machine per month",
-            "reveal": 120.15,
+            "reveal": 119.95,
             "reveal_in_scene": 8.65
           },
           {
             "text": "Near-zero cost to serve: runs on the phone",
-            "reveal": 124.09,
+            "reveal": 123.89,
             "reveal_in_scene": 12.59
           }
         ],
@@ -853,32 +853,32 @@
       },
       "sfx": [
         {
-          "time": 111.5,
+          "time": 111.3,
           "type": "whoosh",
           "note": "transition in (sweep peaks at scene start)"
         },
         {
-          "time": 113.42,
+          "time": 113.22,
           "type": "tick",
           "note": "dealers"
         },
         {
-          "time": 115.02,
+          "time": 114.82,
           "type": "tick",
           "note": "rewinding shops"
         },
         {
-          "time": 118.75,
+          "time": 118.55,
           "type": "pop",
           "note": "free"
         },
         {
-          "time": 120.15,
+          "time": 119.95,
           "type": "pop",
           "note": "price"
         },
         {
-          "time": 124.09,
+          "time": 123.89,
           "type": "tick",
           "note": "cost"
         }
@@ -888,32 +888,32 @@
       "id": "s10_close",
       "type": "card",
       "title": "Close",
-      "start": 127.7,
-      "end": 138.5,
+      "start": 127.5,
+      "end": 138.3,
       "duration": 10.8,
       "narration": {
         "text": "Kaan. Hear trouble before it stops the shop. Try it in thirty seconds at kaan-nine dot vercel dot app.",
         "file": "audio/vo/s10_close.mp3",
         "voice": "en-IN-NeerjaNeural",
-        "start": 128.0,
-        "end": 136.28,
+        "start": 127.8,
+        "end": 136.08,
         "start_in_scene": 0.3,
         "end_in_scene": 8.58,
         "sentences": [
           {
             "text": "Kaan.",
-            "start": 128.1,
-            "end": 129.34
+            "start": 127.9,
+            "end": 129.14
           },
           {
             "text": "Hear trouble before it stops the shop.",
-            "start": 129.29,
-            "end": 132.24
+            "start": 129.09,
+            "end": 132.04
           },
           {
             "text": "Try it in thirty seconds at kaan-nine dot vercel dot app.",
-            "start": 132.24,
-            "end": 136.27
+            "start": 132.04,
+            "end": 136.07
           }
         ],
         "lines": [
@@ -921,8 +921,8 @@
             "key": "main",
             "file": "audio/vo/s10_close.mp3",
             "text": "Kaan. Hear trouble before it stops the shop. Try it in thirty seconds at kaan-nine dot vercel dot app.",
-            "start": 128.0,
-            "end": 136.28,
+            "start": 127.8,
+            "end": 136.08,
             "voice": "en-IN-NeerjaNeural"
           }
         ]
@@ -933,12 +933,12 @@
         "items": [
           {
             "text": "Hear trouble before it stops the shop",
-            "reveal": 129.29,
+            "reveal": 129.09,
             "reveal_in_scene": 1.59
           },
           {
             "text": "kaan-nine.vercel.app",
-            "reveal": 132.24,
+            "reveal": 132.04,
             "reveal_in_scene": 4.54
           }
         ],
@@ -946,22 +946,22 @@
       },
       "sfx": [
         {
-          "time": 127.7,
+          "time": 127.5,
           "type": "whoosh",
           "note": "transition in (sweep peaks at scene start)"
         },
         {
-          "time": 128.1,
+          "time": 127.9,
           "type": "lift",
           "note": "music lift, shimmer"
         },
         {
-          "time": 132.24,
+          "time": 132.04,
           "type": "pop",
           "note": "URL appears"
         },
         {
-          "time": 136.6,
+          "time": 136.4,
           "type": "chime_close",
           "note": "final resolving chime"
         }

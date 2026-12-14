@@ -1,7 +1,7 @@
 {
   "project": "Kaan",
   "target_url": "https://kaan-nine.vercel.app",
-  "total_duration": 138.5,
+  "total_duration": 138.3,
   "voice": "en-IN-NeerjaNeural",
   "scenes": [
     {
@@ -237,7 +237,7 @@
       "id": "s08_honest",
       "type": "card",
       "title": "Honest engineering",
-      "duration": 13.6,
+      "duration": 13.4,
       "narration": "We kept it honest. Sixty unit tests pass, and Python checks the same maths. On a hard public factory-noise benchmark, Kaan is close to chance, and we say so.",
       "headline": "Tested. Honest about limits.",
       "subline": "60 tests, Python parity",
@@ -259,7 +259,7 @@
           "note": "parity"
         },
         {
-          "offset": 6.94,
+          "offset": 6.79,
           "type": "tick",
           "note": "honest note"
         }

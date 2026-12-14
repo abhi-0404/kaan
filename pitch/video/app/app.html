@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kaan app scene</title>
+<link rel="stylesheet" href="../cards/kaan.css">
+<style>
+.phone { position: absolute; left: 1300px; top: 96px; width: 428px; height: 900px; background: #0c0e10; border-radius: 58px; padding: 12px; box-shadow: 0 0 0 2px #3a4046 inset, 0 0 0 1px #000; }
+.phone .slit { position: absolute; left: 50%; top: 4px; width: 60px; height: 4px; margin-left: -30px; border-radius: 2px; background: #2a2f33; }
+.phone .scr { position: relative; width: 404px; height: 876px; border-radius: 46px; overflow: hidden; background: #F4F1EA; }
+.phone .scr img, .phone .scr .mk { position: absolute; left: 0; top: 0; width: 404px; height: 876px; object-fit: cover; object-position: top center; display: block; }
+.phone .scr .mk { background: #F4F1EA; overflow: hidden; }
+.phone .scr .mk .in { position: absolute; left: 0; top: 0; width: 430px; height: 932px; transform: scale(.9395); transform-origin: top left; padding: 18px 16px; font-family: var(--body); color: #1C1F22; }
+.phone .glare { position: absolute; inset: 12px; border-radius: 46px; pointer-events: none; }
+.row-t { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root" class="slide dark">
+  <div id="bg"></div>
+  <div id="stage"></div>
+  <div id="chrome"></div>
+  <div id="wipe"></div>
+</div>
+<script src="../cards/engine.js"></script>
+<script src="../cards/chrome.js"></script>
+<script src="app-scenes.js"></script>
+<script>
+(async function () {
+  const q = new URLSearchParams(location.search);
+  const id = q.get('scene');
+  const TL = window.__TL;
+  const sc = TL.scenes.find((s) => s.id === id);
+  const idx = TL.scenes.indexOf(sc);
+  const ctx = KC.makeCtx(TL, sc, idx);
+  ctx.plan = window.__PLAN || { mode: 'frames' };
+  await document.fonts.ready;
+  const def = window.APP[id];
+  def.build(ctx, document.getElementById('stage'));
+  KC.chrome(ctx, def);
+  KC.wipes(ctx);
+  window.seek(0);
+  window.__ready = true;
+})();
+</script>
+</body></html>
